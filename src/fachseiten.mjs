@@ -24,17 +24,18 @@ export const THEMEN = [
   ["/grundschutz-plus-plus/it-grundschutz-migration/", "Umstieg"],
   ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog"],
   ["/grundschutz-plus-plus/oscal/", "OSCAL"],
+  ["/grundschutz-plus-plus/glossar/", "Glossar"],
   ["/isms-software/nis2/", "NIS2"],
 ];
 
 export const FACHSEITEN = {
   "/grundschutz-plus-plus/": {
-    title: "Grundschutz++ erklärt: Überblick",
-    description: "Was ist Grundschutz++? Die neue BSI-Methodik kurz eingeordnet: Unterschiede zum IT-Grundschutz, fünf Prozessschritte, wichtige Begriffe und Zeitplan.",
+    title: "Grundschutz++ einfach erklärt: Was ist neu, wo anfangen?",
+    description: "Was ist Grundschutz++? Die neue BSI-Methodik im Überblick: Unterschiede zum IT-Grundschutz, fünf Prozessschritte, OSCAL-Katalog und Zeitplan bis 2031.",
     crumb: "Grundschutz++",
     h1: "Was ist Grundschutz++? Ein Überblick.",
-    lede: "Grundschutz++ ist die neue Methodik des BSI für ein Informationssicherheitsmanagementsystem (ISMS). Sie liegt als BSI-Standard 300-1 vor und löst nach einer mehrjährigen Übergangszeit den IT-Grundschutz ab. Neu ist vor allem die Form: Das BSI veröffentlicht jede Anforderung als maschinenlesbaren Eintrag im <a href=\"/grundschutz-plus-plus/oscal/\">OSCAL-Format</a>, und der Ablauf folgt in fünf Prozessschritten dem PDCA-Zyklus. Diese Seite ordnet ein. Alle Kapitel erklärt die Seite zum <a href=\"/bsi-standard-300-1/\">BSI-Standard 300-1</a>, den Einstieg die Seite <a href=\"/grundschutz-plus-plus/umsetzung/\">Grundschutz++ umsetzen</a>.",
-    asOf: "2026-11-01",
+    lede: "Grundschutz++ ist die neue Methodik des BSI für ein Informationssicherheitsmanagementsystem (ISMS). Sie liegt als BSI-Standard 300-1 vor und löst nach einer mehrjährigen Übergangszeit den IT-Grundschutz ab. Neu ist vor allem die Form: Das BSI veröffentlicht jede Anforderung als maschinenlesbaren Eintrag im <a href=\"/grundschutz-plus-plus/oscal/\">OSCAL-Format</a>, und der Ablauf folgt in fünf Prozessschritten dem PDCA-Zyklus. Diese Seite ordnet ein. Alle Kapitel erklärt die Seite zum <a href=\"/bsi-standard-300-1/\">BSI-Standard 300-1</a>, den Einstieg die Seite <a href=\"/grundschutz-plus-plus/umsetzung/\">Grundschutz++ umsetzen</a>, einzelne Begriffe das <a href=\"/grundschutz-plus-plus/glossar/\">Glossar</a>.",
+    asOf: "2026-12-08",
     mailTopic: "Grundschutz++",
     sections: [
       {
@@ -63,13 +64,13 @@ export const FACHSEITEN = {
       },
       {
         type: "gaps",
-        h: "Fünf Begriffe, die ihr überall wieder trefft.",
-        lede: "Die Begriffe, wie sie der BSI-Standard 300-1 verwendet.",
+        h: "Fünf Begriffe, die Sie überall wieder treffen.",
+        lede: "Die Begriffe, wie sie der BSI-Standard 300-1 verwendet. Weitere stehen im <a href=\"/grundschutz-plus-plus/glossar/\">Glossar</a>.",
         items: [
           { title: "BSI-Standard 300-1", text: "Die Methodik Grundschutz++ liegt jetzt als BSI-Standard 300-1, Version 1.0, vor. Sie richtet sich zunächst an Early Adopters und wurde gemeinsam mit der Grundschutz-Community sowie ausgewählten Pilotierungsinstitutionen entwickelt." },
-          { title: "Praktik", text: "Ein Tätigkeitsbereich, nach dem der Anwenderkatalog die Anforderungen gliedert, etwa „Informationen und Assets“. Fünf ISMS-Praktiken bilden die fünf Prozessschritte ab." },
-          { title: "Zielobjektkategorie", text: "Eine standardisierte Klasse, für die Anforderungen beschrieben sind, etwa Daten. Anforderungen einer übergeordneten Kategorie werden auf die Kategorien darunter vererbt (Abschnitt 3.5.1)." },
-          { title: "Anforderungspaket", text: "Alle Anforderungen, die für einen Informationsverbund gelten. Es ist auf genau diesen Verbund zugeschnitten und bildet die Basis der Umsetzung (Abschnitt 3)." },
+          { title: "Praktik", text: "Ein Tätigkeitsbereich, nach dem der Anwenderkatalog die Anforderungen gliedert, etwa „Informationen und Assets“. Praktiken sind in die Kategorien Methodik, Technisch und Organisatorisch unterteilt (Kapitel 3)." },
+          { title: "Zielobjektkategorie", text: "Eine standardisierte Klasse, für die Anforderungen beschrieben sind, etwa Daten. Jedes Asset erhält auch die übergeordneten Kategorien, und deren Anforderungen gelten mit (Kapitel 3.4.2)." },
+          { title: "Anforderungspaket", text: "Alle Anforderungen, die für einen Informationsverbund gelten. Es ist auf genau diesen Verbund zugeschnitten und bildet die Basis der Umsetzung (Kapitel 3.4)." },
           { title: "Blaupause", text: "Eine Auswahl von Anforderungen für einen wiederkehrenden Kontext. Die Stand-der-Technik-Bibliothek veröffentlicht für Grundschutz++ Quellkataloge, ein OSCAL-Profil und den daraus aufgelösten Anwenderkatalog." },
         ],
       },
@@ -87,7 +88,7 @@ export const FACHSEITEN = {
         h: "Wo Grundschutz++ gerade steht.",
         lede: `Die wichtigsten Termine aus dem Meilensteinplan des BSI. Alle Termine und die Fragen dazu stehen im <a href="/grundschutz-plus-plus/zeitplan/">Zeitplan</a>; den Umstieg beschreibt die Seite zur <a href="/grundschutz-plus-plus/it-grundschutz-migration/">Migration</a>.`,
         items: [
-          { when: "27.10.2026", date: "2026-10-27", title: "BSI-Standard 300-1", text: "Das BSI stellt den BSI-Standard 300-1 (Methodik Grundschutz++) auf der it-sa in Nürnberg vor und stellt ihn der Community zur Anwendung bereit." },
+          { when: "27.10.2026", date: "2026-10-27", title: "BSI-Standard 300-1", text: "Laut Meilensteinplan stellt das BSI den BSI-Standard 300-1 (Methodik Grundschutz++) auf der it-sa in Nürnberg vor. Die Pressemitteilung des BSI zur Veröffentlichung ist auf den 26.10.2026 datiert." },
           { when: "01.01.2027", date: "2027-01-01", title: "Zertifizierbar", text: "Anträge auf eine ISO-27001-Zertifizierung auf Basis von Grundschutz++ sind möglich, ebenso auf die Zertifizierung zum GS++-Berater und GS++-Auditteamleiter." },
           { when: "2027", date: "2027", title: "Early-Adopter-Phase", text: "Vom ersten Quartal bis zum 31.12.2027 für die Anwendung des BSI-Standards 300-1." },
           { when: "30.11.2031", date: "2031-11-30", title: "Ende IT-Grundschutz", text: "Die Zertifizierbarkeit nach IT-Grundschutz endet, laut BSI fünf Jahre nach der Veröffentlichung von Grundschutz++." },
@@ -95,7 +96,7 @@ export const FACHSEITEN = {
       },
     ],
     cta: { h: "Grundschutz++ nicht in Tabellen nachbauen.", text: "BlueProceedings ISMS setzt die fünf Prozessschritte als verbundene Arbeitskette um. Die Startseite zeigt, wie das in der Pre-Alpha aussieht." },
-    next: ["/bsi-standard-300-1/", "/grundschutz-plus-plus/umsetzung/", "/grundschutz-plus-plus/it-grundschutz-migration/", "/isms-software/bsi-grundschutz/"],
+    next: ["/bsi-standard-300-1/", "/grundschutz-plus-plus/umsetzung/", "/grundschutz-plus-plus/glossar/", "/grundschutz-plus-plus/it-grundschutz-migration/"],
     sources: [
       [BSI_STANDARD_300_1, `BSI: ${STANDARD_300_1}`, "Methodik und Grundlage der Kapitelangaben auf dieser Seite"],
       [BSI_GSPP, "BSI: Grundschutz++", "Überblick und Meilensteinplan (Stand Oktober 2026)"],
@@ -104,25 +105,25 @@ export const FACHSEITEN = {
   },
 
   "/grundschutz-plus-plus/zeitplan/": {
-    title: "Grundschutz++-Zeitplan und Zertifizierung",
-    description: "Der Grundschutz++-Zeitplan des BSI: BSI-Standard 300-1, Zertifizierbarkeit ab 2027, Early-Adopter-Phase und Ende der IT-Grundschutz-Zertifizierung.",
+    title: "Grundschutz++ Zeitplan und Zertifizierung ab 2027",
+    description: "Der BSI-Meilensteinplan zu Grundschutz++: Zertifizierungsanträge ab 01.01.2027, Early-Adopter-Phase und Ende der IT-Grundschutz-Zertifizierung 2031.",
     crumb: "Zeitplan",
     h1: "Grundschutz++: Zeitplan und Zertifizierung.",
-    lede: "Der BSI-Standard 300-1, die Methodik Grundschutz++, liegt seit Oktober 2026 vor und wurde am 27.10.2026 auf der it-sa in Nürnberg vorgestellt. Ab dem 01.01.2027 können Anträge auf eine ISO-27001-Zertifizierung auf Basis von Grundschutz++ gestellt werden. Die Zertifizierbarkeit nach IT-Grundschutz endet am 30.11.2031, fünf Jahre nach der Veröffentlichung von Grundschutz++ (nicht des IT-Grundschutzes). Wie ihr den Umstieg angeht, beschreibt die Seite zur <a href=\"/grundschutz-plus-plus/it-grundschutz-migration/\">Migration</a>; eine Einordnung gibt der <a href=\"/grundschutz-plus-plus/\">Überblick zu Grundschutz++</a>.",
-    asOf: "2026-11-01",
+    lede: "Der BSI-Standard 300-1, die Methodik Grundschutz++, liegt seit Oktober 2026 vor: Das BSI hat ihn am 26.10.2026 veröffentlicht, der Meilensteinplan nennt die Vorstellung auf der it-sa in Nürnberg am 27.10.2026. Ab dem 01.01.2027 können Anträge auf eine ISO-27001-Zertifizierung auf Basis von Grundschutz++ gestellt werden. Die Zertifizierbarkeit nach IT-Grundschutz endet am 30.11.2031, fünf Jahre nach der Veröffentlichung von Grundschutz++ (nicht des IT-Grundschutzes). Wie Sie den Umstieg angehen, beschreibt die Seite zur <a href=\"/grundschutz-plus-plus/it-grundschutz-migration/\">Migration</a>; eine Einordnung gibt der <a href=\"/grundschutz-plus-plus/\">Überblick zu Grundschutz++</a>.",
+    asOf: "2026-12-08",
     mailTopic: "Zeitplan",
     sections: [
       {
         type: "timeline",
         h: "Vierzehn Meilensteine von März 2026 bis 2031.",
-        lede: "So steht es im Meilensteinplan des BSI, Stand Oktober 2026. Das BSI passt den Plan laufend an; vor einer Entscheidung lohnt der Blick in die Quelle.",
+        lede: "So steht es im Meilensteinplan des BSI, Stand Oktober 2026 (am 08.12.2026 mit der BSI-Seite abgeglichen). Das BSI passt den Plan laufend an; vor einer Entscheidung lohnt der Blick in die Quelle.",
         items: [
           { when: "16.03.2026", date: "2026-03-16", title: "Leitfaden erscheint", text: "Erste Fassung des Leitfadens zur Methodik Grundschutz++, erstellt von BSI und Stand-der-Technik-Community. Dieser Termin steht im Leitfaden selbst, nicht im Meilensteinplan." },
           { when: "01.04.2026", date: "2026-04-01", title: "Pilotierung beginnt", text: "Die Methodik liegt in einer anwendbaren Pilotierungsfassung vor; Pilotierungspartner aus öffentlicher Verwaltung und Wirtschaft erproben sie in der Praxis." },
           { when: "31.08.2026", date: "2026-08-31", title: "Pilotierung endet", text: "Erkenntnisse aus der Pilotierung fließen in die Weiterentwicklung der Methodik ein." },
-          { when: "27.10.2026", date: "2026-10-27", title: "BSI-Standard 300-1", text: "Der BSI-Standard 300-1 (Methodik Grundschutz++) wurde auf der it-sa 2026 in Nürnberg vorgestellt und der Community zur Anwendung bereitgestellt.", now: true },
-          { when: "30.11.2026", date: "2026-11-30", title: "Schulungskonzepte", text: "Veröffentlichung der neuen Schulungskonzepte für die Ausbildung zum GS++-Praktiker und GS++-Berater." },
-          { when: "Dezember 2026", date: "2026-12", title: "Anwendungsbeispiel", text: "Veröffentlichung eines Anwendungsbeispiels anhand der fiktiven Behörde „BDIT“." },
+          { when: "27.10.2026", date: "2026-10-27", title: "BSI-Standard 300-1", text: "Der Meilensteinplan nennt die Vorstellung des BSI-Standards 300-1 (Methodik Grundschutz++) auf der it-sa 2026 in Nürnberg. Die Pressemitteilung des BSI zur Veröffentlichung ist auf den 26.10.2026 datiert.", now: true },
+          { when: "Mitte Dezember 2026", date: "2026-12", title: "Schulungskonzepte", text: "Geplante Veröffentlichung der neuen Schulungskonzepte für die Ausbildung zum GS++-Praktiker und GS++-Berater." },
+          { when: "Dezember 2026", date: "2026-12", title: "Anwendungsbeispiel", text: "Geplante Veröffentlichung eines Anwendungsbeispiels anhand der fiktiven Behörde „BDIT“." },
           { when: "01.01.2027", date: "2027-01-01", title: "Zertifizierbar", text: "Zertifizierungsanträge nach ISO 27001 auf Basis von Grundschutz++ können gestellt werden, ebenso für die Zertifizierung zum GS++-Berater und GS++-Auditteamleiter." },
           { when: "1. Quartal 2027", date: "2027-01", title: "Fortbildung zum GS++-Berater und -Auditteamleiter", text: "Für bereits zertifizierte IT-Grundschutz-Berater und Auditteamleiter gibt es eine gesonderte Fortbildung für die Zertifizierung zum GS++-Berater und GS++-Auditteamleiter." },
           { when: "1. Quartal 2027", date: "2027-01", title: "Start der Early-Adopter-Phase", text: "Die Early-Adopter-Phase für die Anwendung des BSI-Standards 300-1 beginnt." },
@@ -150,7 +151,7 @@ export const FACHSEITEN = {
         items: [
           { q: "Ab wann ist Grundschutz++ zertifizierbar?", a: "Laut Meilensteinplan des BSI können ab dem 01.01.2027 Anträge auf eine ISO-27001-Zertifizierung auf Basis von Grundschutz++ gestellt werden." },
           { q: "Wie lange gilt die Zertifizierung nach IT-Grundschutz noch?", a: "Die Zertifizierbarkeit nach IT-Grundschutz endet laut BSI am 30.11.2031, fünf Jahre nach der Veröffentlichung von Grundschutz++." },
-          { q: "Wann wurde der BSI-Standard 300-1 veröffentlicht?", a: "Am 27.10.2026 auf der it-sa in Nürnberg, als Version 1.0 der Methodik Grundschutz++." },
+          { q: "Wann wurde der BSI-Standard 300-1 veröffentlicht?", a: "Die Pressemitteilung des BSI trägt das Datum 26.10.2026; die Änderungshistorie der Version 1.0 nennt den 20.10.2026 als Datum der initialen Veröffentlichung. Der Meilensteinplan führt die Vorstellung auf der it-sa in Nürnberg am 27.10.2026." },
           { q: "Was ist die Early-Adopter-Phase?", a: "Ein Zeitraum für die Anwendung des BSI-Standards 300-1, der laut Meilensteinplan im ersten Quartal 2027 beginnt und am 31.12.2027 endet." },
           { q: "Muss ich jetzt schon umsteigen?", a: "Nein. Der IT-Grundschutz bleibt in der Übergangszeit anwendbar. Ein früher Einstieg mit dem wichtigsten Geschäftsprozess verteilt den Aufwand." },
         ],
@@ -164,25 +165,36 @@ export const FACHSEITEN = {
     cta: { h: "Bereit sein, wenn Grundschutz++ zertifizierbar wird.", text: "Seit dem 11.11.2026 testen Personen aus der ISMS-Praxis die Pre-Alpha auf eigenen Testinstanzen. Die Startseite zeigt, was schon läuft." },
     next: ["/grundschutz-plus-plus/", "/grundschutz-plus-plus/it-grundschutz-migration/", "/grundschutz-plus-plus/anwenderkatalog/"],
     sources: [
-      [BSI_GSPP, "BSI: Grundschutz++", "Meilensteinplan, Stand Oktober 2026, am 26.10.2026 geprüft"],
+      [BSI_GSPP, "BSI: Grundschutz++", "Meilensteinplan, Stand Oktober 2026, am 08.12.2026 geprüft"],
       [BSI_METHODIK, `BSI: ${LEITFADEN}`, "PDF, Änderungshistorie der Pilotierungsfassung"],
     ],
   },
 
   "/grundschutz-plus-plus/it-grundschutz-migration/": {
-    title: "Umstieg auf Grundschutz++ vorbereiten",
-    description: "Von IT-Grundschutz zu Grundschutz++: Was sich übernehmen lässt, was neu entschieden werden muss und warum BlueProceedings ISMS neu modelliert.",
+    title: "IT-Grundschutz zu Grundschutz++: Migration vorbereiten",
+    description: "Vom IT-Grundschutz zu Grundschutz++: was sich aus Altständen übernehmen lässt, was neu zu entscheiden ist und wie ein Umstieg in sieben Schritten aussieht.",
     crumb: "Umstieg",
-    h1: "Umstieg auf Grundschutz++: Migration vorbereiten.",
+    h1: "Von IT-Grundschutz zu Grundschutz++: den Umstieg vorbereiten.",
     lede: "Für den Umstieg veröffentlicht das BSI maschinenlesbare Mappings. Sie zeigen Beziehungen zwischen alten und neuen Anforderungen, belegen aber keine Erfüllung. Grundschutz++ leitet Anforderungen über Geschäftsprozesse, Assets und Zielobjektkategorien ab, nicht über Bausteine. Für den Umstieg bedeutet das: Bisherige Unterlagen sind eine wertvolle Quelle, aber kein fertiges Grundschutz++-Ergebnis. Die Termine dazu stehen im <a href=\"/grundschutz-plus-plus/zeitplan/\">Zeitplan</a>, die Methodik im <a href=\"/grundschutz-plus-plus/\">Überblick</a>.",
-    asOf: "2026-11-01", modified: "2026-11-01",
+    asOf: "2026-11-01", modified: "2026-12-08",
     mailTopic: "Umstieg",
     sections: [
+      {
+        type: "gaps",
+        h: "IT-Grundschutz und Grundschutz++ im Vergleich.",
+        lede: "Vier Unterschiede, die für den Umstieg zählen. Jede Zeile nennt ihre Quelle; was darüber hinaus gilt, bleibt eine fachliche Prüfung.",
+        items: [
+          { title: "Vorgehen", text: "<b>IT-Grundschutz:</b> Vorgehen nach den BSI-Standards der Reihe 200.", answer: "<b>Grundschutz++:</b> Vorgehen nach dem BSI-Standard 300-1 in fünf Prozessschritten (Kapitel 1)." },
+          { title: "Anforderungen", text: "<b>IT-Grundschutz:</b> Anforderungen in den Bausteinen des IT-Grundschutz-Kompendiums.", answer: "<b>Grundschutz++:</b> Anforderungen im Anwenderkatalog; welche gelten, ergibt sich aus der Zuordnung der Assets zu Zielobjektkategorien (Kapitel 3.4.2)." },
+          { title: "Zertifizierung", text: "<b>IT-Grundschutz:</b> Die Zertifizierbarkeit endet laut Meilensteinplan am 30.11.2031.", answer: "<b>Grundschutz++:</b> Anträge auf eine ISO-27001-Zertifizierung auf Basis von Grundschutz++ sind laut Meilensteinplan ab dem 01.01.2027 möglich." },
+          { title: "Umstiegshilfe", text: "Das BSI stellt in der Stand-der-Technik-Bibliothek maschinenlesbare Mappings von IT-Grundschutz 2023 auf Grundschutz++ bereit.", answer: "Ein Mapping zeigt Beziehungen zwischen Anforderungen, belegt aber keine Erfüllung." },
+        ],
+      },
       {
         type: "text", anchor: "migration",
         h: "Beim Umstieg sind drei Vorgänge zu unterscheiden.",
         paragraphs: [
-          "Beim <b>Methodikumstieg</b> prüft ihr, wie das bestehende Sicherheitskonzept zur Methodik des BSI-Standards 300-1 passt. Prozesse, Verantwortlichkeiten und vorhandene Nachweise helfen dabei. Ihre Eignung für die neuen Anforderungen wird fachlich geprüft.",
+          "Beim <b>Methodikumstieg</b> prüfen Sie, wie das bestehende Sicherheitskonzept zur Methodik des BSI-Standards 300-1 passt. Prozesse, Verantwortlichkeiten und vorhandene Nachweise helfen dabei. Ihre Eignung für die neuen Anforderungen wird fachlich geprüft.",
           "Die <b>Datenübernahme aus einem anderen Werkzeug</b> ist eine eigene Frage: Welche Objekte, Beziehungen, Dateien und Entscheidungsstände lassen sich übertragen? BlueProceedings ISMS bietet in der Pre-Alpha keinen pauschalen Import eines bestehenden IT-Grundschutz-Projekts. Ein Mapping ist keine Importzusage.",
           "Der <b>Katalogwechsel innerhalb der Anwendung</b> betrifft einen neuen Stand der Anforderungen. Hier zeigt die Vorschau, welche Regeln und Parameter sich ändern und welche Folgen das für Blaupausen und Informationsverbünde hat. Die Vorschau selbst ändert den Bestand nicht. Das ist die <a href=\"/funktionen/oscal-katalogverwaltung/\">Katalogmigration</a>; sie ersetzt keinen vollständigen Methodikumstieg."
         ],
@@ -199,7 +211,7 @@ export const FACHSEITEN = {
       },
       {
         type: "gaps",
-        h: "Was ihr mitnehmt und was ihr neu entscheidet.",
+        h: "Was Sie mitnehmen und was Sie neu entscheiden.",
         lede: "Vier Unterlagen, die fast jedes ISMS hat, liefern eine Grundlage für den Umstieg. Ihre Zuordnung und Bewertung nach Grundschutz++ sind gesondert zu prüfen.",
         items: [
           { title: "Anwendungsbereich und Strukturanalyse", text: "Liefern Objektkandidaten, Verantwortliche und bekannte Abhängigkeiten. Neu zu entscheiden sind die Abgrenzung des Informationsverbunds, die Assets und ihre Zielobjektkategorien." },
@@ -225,7 +237,7 @@ export const FACHSEITEN = {
       {
         type: "note",
         h: "Ein Pilot macht die offenen Fragen greifbar.",
-        text: "Wählt einen priorisierten Prozess und prüft daran alte Umsetzungsbeschreibungen und Nachweise gegen das neue Anforderungspaket. Haltet fest, was weiter nutzbar ist, was ergänzt werden muss und wer darüber entscheidet. So wird der nächste Durchlauf planbar. Das ist unser Vorschlag für die Vorbereitung, keine zusätzliche Vorgabe des BSI.",
+        text: "Wählen Sie einen priorisierten Prozess und prüfen Sie daran alte Umsetzungsbeschreibungen und Nachweise gegen das neue Anforderungspaket. Halten Sie fest, was weiter nutzbar ist, was ergänzt werden muss und wer darüber entscheidet. So wird der nächste Durchlauf planbar. Das ist unser Vorschlag für die Vorbereitung, keine zusätzliche Vorgabe des BSI.",
       },
       {
         type: "faq",
@@ -238,7 +250,7 @@ export const FACHSEITEN = {
         ],
       },
     ],
-    cta: { h: "Den Umstieg einmal sauber machen.", text: "Wenn ihr gerade einen Umstieg plant, erzählt uns, wo es hakt." },
+    cta: { h: "Den Umstieg einmal sauber machen.", text: "Wenn Sie gerade einen Umstieg planen, erzählen Sie uns, wo es hakt." },
     next: ["/grundschutz-plus-plus/umsetzung/", "/funktionen/oscal-katalogverwaltung/", "/funktionen/nachweismanagement/"],
     sources: [
       [BSI_STANDARD_300_1, `BSI: ${STANDARD_300_1}`, "Methodik, Prozessschritte 1 bis 5 und Risikobetrachtung"],
@@ -248,8 +260,8 @@ export const FACHSEITEN = {
   },
 
   "/grundschutz-plus-plus/anwenderkatalog/": {
-    title: "Grundschutz++-Anwenderkatalog erklärt",
-    description: "Den Grundschutz++-Anwenderkatalog lesen: Praktik, Modalverb, Zielobjekt, Sicherheitsniveau, Parameter und Dokumentation verständlich erklärt.",
+    title: "Grundschutz++-Anwenderkatalog lesen: Aufbau und Beispiel",
+    description: "So lesen Sie den Grundschutz++-Anwenderkatalog: Praktik, Kennung, Modalverb, Zielobjektkategorie, Sicherheitsniveau und Parameter an einem Beispiel.",
     crumb: "Anwenderkatalog",
     h1: "Den Grundschutz++-Anwenderkatalog lesen.",
     lede: "Der Anwenderkatalog enthält die Anforderungen von Grundschutz++, gegliedert nach Praktiken. Jede Anforderung ist ein einzelner Eintrag mit festen Feldern. Wer weiß, was in welchem Feld steht, sieht auf einen Blick, was gefordert ist, wie verbindlich es ist und wofür es gilt. Das Dateiformat erklärt die Seite zu <a href=\"/grundschutz-plus-plus/oscal/\">OSCAL</a>, den Überblick der Seite <a href=\"/grundschutz-plus-plus/\">Grundschutz++</a>.",
@@ -294,7 +306,7 @@ export const FACHSEITEN = {
         paragraphs: [
           "<b>Was veröffentlicht ist:</b> Blaupausen wählen Anforderungen für einen wiederkehrenden Kontext aus. Die Stand-der-Technik-Bibliothek veröffentlicht für Grundschutz++ Quellkataloge, ein OSCAL-Profil und den daraus aufgelösten Anwenderkatalog.",
           "<b>Wie wir es auslegen:</b> In BlueProceedings ISMS ist eine Blaupause eine versionierte Regelmenge auf einem festen Katalogstand, technisch ein OSCAL-Profil. Jeder Ausschluss braucht eine Begründung. Ein neuer Katalogstand ändert die Blaupause nicht still.",
-          "Das Bild zeigt eine Blaupause für eine Kommunalverwaltung mit fiktiven Daten: 1.001 geltende Anforderungen aus zwei Katalogen, 40 ausgeschlossen, 2 ergänzt, 7 in der Stufe angepasst.",
+          "Das Bild zeigt die Blaupause „Nordpol Vollprofil“ mit fiktiven Daten: 998 geltende Anforderungen, die Herleitung der Auswahl und die Verbindlichkeit (MUSS, SOLLTE, KANN).",
         ],
         image: "blueprintOverview",
       },
@@ -310,7 +322,7 @@ export const FACHSEITEN = {
         ],
       },
     ],
-    cta: { h: "Den Katalog lesen lassen, nicht abtippen.", text: "BlueProceedings ISMS liest den Anwenderkatalog des BSI ein und ordnet die Anforderungen euren Objekten zu. Die Startseite zeigt die Pre-Alpha." },
+    cta: { h: "Den Katalog lesen lassen, nicht abtippen.", text: "BlueProceedings ISMS liest den Anwenderkatalog des BSI ein und ordnet die Anforderungen Ihren Objekten zu. Die Startseite zeigt die Pre-Alpha." },
     next: ["/grundschutz-plus-plus/oscal/", "/grundschutz-plus-plus/", "/community/#blaupausen"],
     sources: [
       [BSI_CONTROL_LAYER, "Stand-der-Technik-Bibliothek: Grundschutz++", "Anwenderkatalog als OSCAL-Datei; das Beispiel stammt aus dem Stand vom 03.07.2026"],
@@ -320,8 +332,8 @@ export const FACHSEITEN = {
   },
 
   "/grundschutz-plus-plus/oscal/": {
-    title: "OSCAL in Grundschutz++ erklärt",
-    description: "OSCAL in Grundschutz++ erklärt: Katalog, Profil, Component Definition und SSP sowie Import und Export mit BlueProceedings ISMS.",
+    title: "OSCAL in Grundschutz++: Katalog, Profil und SSP erklärt",
+    description: "Was OSCAL im Grundschutz++ des BSI leistet: Katalog, Profil, Component Definition und System Security Plan, erklärt mit dem Bezug zur Anwendung.",
     crumb: "OSCAL",
     h1: "OSCAL in Grundschutz++: was das Format leistet.",
     lede: "OSCAL (Open Security Controls Assessment Language) ist ein offenes Datenformat des NIST für Sicherheitsanforderungen, ihre Umsetzung und ihre Prüfung. Das BSI veröffentlicht Grundschutz++ in diesem Format. Werkzeuge können die Anforderungen deshalb direkt einlesen, und Institutionen tauschen Daten aus, statt sie abzutippen. Wie eine einzelne Anforderung im Katalog aussieht, zeigt die Seite zum <a href=\"/grundschutz-plus-plus/anwenderkatalog/\">Anwenderkatalog</a>; den Rahmen gibt der <a href=\"/grundschutz-plus-plus/\">Überblick zu Grundschutz++</a>.",
@@ -351,7 +363,7 @@ export const FACHSEITEN = {
           { title: "Einlesen", ref: "Stand-der-Technik-Bibliothek", bsi: "Das BSI stellt Anwenderkatalog und Methodik als OSCAL-Dateien in der Stand-der-Technik-Bibliothek auf GitHub bereit.", app: "Wir lesen den Grundschutz++-Katalog und weitere OSCAL-Kataloge ein, jeweils mit Version und Herkunft." },
           { title: "Neue Stände", ref: "Stand-der-Technik-Bibliothek", bsi: "Die Bibliothek wird laufend weiterentwickelt. Ein neuer Stand kann Anforderungen ändern, hinzufügen oder entfernen.", app: "Ein Katalogwechsel ist bei uns ein eigener, von der Anwendung geführter Schritt mit Vergleich und Neubewertung, nie eine stille Änderung im laufenden Informationsverbund." },
           { title: "Anforderungspakete", ref: "Stand-der-Technik-Bibliothek", bsi: "Die Stand-der-Technik-Bibliothek veröffentlicht für Grundschutz++ Quellkataloge, ein OSCAL-Profil und den daraus aufgelösten Anwenderkatalog.", app: "BlueProceedings ISMS importiert diese versionierten Artefakte, führt eigene Blaupausen als nachvollziehbare OSCAL-Profile und löst daraus je Informationsverbund das konkrete Anforderungspaket auf." },
-          { title: "Austausch", ref: "NIST OSCAL", bsi: "OSCAL definiert auch Modelle für Umsetzung und Prüfung, damit Werkzeuge und Prüfende Ergebnisse austauschen können.", app: "Die Pre-Alpha gibt Katalog, Profil, Component Definition, System Security Plan, Assessment Plan, Assessment Results und POA&amp;M aus. Die Daten bleiben auf eurer Infrastruktur, bis jemand einen Export bewusst weitergibt." },
+          { title: "Austausch", ref: "NIST OSCAL", bsi: "OSCAL definiert auch Modelle für Umsetzung und Prüfung, damit Werkzeuge und Prüfende Ergebnisse austauschen können.", app: "Die Pre-Alpha gibt Katalog, Profil, Component Definition, System Security Plan, Assessment Plan, Assessment Results und POA&amp;M aus. Die Daten bleiben auf Ihrer Infrastruktur, bis jemand einen Export bewusst weitergibt." },
           { title: "Lieferkette", ref: "NIST OSCAL", bsi: "Plan of Action and Milestones und Assessment Results beschreiben offene Risiken und Prüfergebnisse eines Systems, auch eines Dienstleisters.", app: "Die Risikoerklärung eines Dienstleisters lässt sich als OSCAL-Dokument einlesen, mit dokumentierter Abbildung der Felder; Unterauftragnehmer werden als Kette übernommen. Was sich nicht abbilden lässt, steht als Hinweis in der Vorschau. Mehr unter <a href=\"/funktionen/dienstleistersteuerung/\">Dienstleister und Lieferkette</a>." },
         ],
       },
@@ -373,6 +385,52 @@ export const FACHSEITEN = {
       [BSI_OSCAL, "BSI: OSCAL", "Einordnung des Formats durch das BSI"],
       [BSI_BIBLIOTHEK, "BSI: Stand-der-Technik-Bibliothek", "Repository mit den Grundschutz++-Dateien"],
       [BSI_CONTROL_LAYER, "Stand-der-Technik-Bibliothek: Grundschutz++", "Maschinenlesbare Grundschutz++-Artefakte auf Basis von OSCAL"],
+    ],
+  },
+  "/grundschutz-plus-plus/glossar/": {
+    title: "Grundschutz++ Glossar: Begriffe des BSI-Standards 300-1",
+    description: "Grundschutz++-Begriffe kurz erklärt: Anwendungsbereich, Informationsverbund, Zielobjektkategorie, Blaupause, Anforderungspaket und Nachweis, mit Kapitel.",
+    crumb: "Glossar",
+    h1: "Grundschutz++-Glossar: die wichtigsten Begriffe.",
+    lede: "Zwanzig Begriffe, so wie der <a href=\"/bsi-standard-300-1/\">BSI-Standard 300-1</a> sie verwendet, jeweils mit Kapitel und einem Verweis auf die Seite, die tiefer geht. Die Erklärungen geben den Standard sinngemäß wieder; maßgeblich ist sein Wortlaut.",
+    asOf: "2026-12-08",
+    mailTopic: "Grundschutz++ Glossar",
+    reading: [["Veröffentlicht", `was das BSI im ${STANDARD_300_1} und in der Stand-der-Technik-Bibliothek festlegt`], ["Verweis", "die Seite dieser Website, die den Begriff vertieft"]],
+    sections: [
+      {
+        type: "glossar",
+        h: "Begriffe von A bis Z.",
+        items: [
+          { id: "anforderungspaket", term: "Anforderungspaket", text: "Die Anforderungen, die für eine Institution gelten: Methodik-Anforderungen, technische und organisatorische Anforderungen ohne Zielobjektkategorie, Anforderungen mit Zielobjektkategorie und Ergänzungen. Die Institution erstellt es aus dem Anwenderkatalog und ihren Blaupausen.", ref: "BSI-Standard 300-1, Kapitel 3.4", more: ["/bsi-standard-300-1/", "BSI-Standard 300-1"] },
+          { id: "anwenderkatalog", term: "Anwenderkatalog", text: "Der Anforderungskatalog von Grundschutz++. Das BSI veröffentlicht ihn maschinenlesbar im OSCAL-Format in der Stand-der-Technik-Bibliothek. Er enthält die Anforderungen; der BSI-Standard 300-1 beschreibt das Vorgehen.", ref: "BSI-Standard 300-1, Kapitel 3", more: ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog lesen"] },
+          { id: "anwendungsbereich", term: "Anwendungsbereich", text: "Legt fest, für welche Bereiche der Institution das ISMS gelten soll. Die Institutionsleitung bestimmt ihn aus Kontext, Verpflichtungen und strategischen Zielen; ausgeschlossene Bereiche können benannt werden.", ref: "BSI-Standard 300-1, Kapitel 2.3", more: ["/bsi-standard-300-1/#prozessschritt-1", "Prozessschritt 1"] },
+          { id: "asset", term: "Asset", text: "Alle materiellen und immateriellen Werte der Institution, die für die betrachteten Geschäftsprozesse benötigt werden, etwa Anwendungen, IT-Systeme oder Räume.", ref: "BSI-Standard 300-1, Kapitel 3.1", more: ["/bsi-standard-300-1/", "BSI-Standard 300-1"] },
+          { id: "blaupause", term: "Blaupause", text: "Ein vorgefertigter Katalog von Anforderungen für ein bestimmtes Anwendungsszenario. Er trifft eine Vorauswahl und gibt die Parameter vor. Auswahl und Version sind nachvollziehbar zu dokumentieren.", ref: "BSI-Standard 300-1, Kapitel 3.3", more: ["/grundschutz-plus-plus/oscal/", "OSCAL in Grundschutz++"] },
+          { id: "compliance-verpflichtungen", term: "Compliance-Verpflichtungen", text: "Gesetzliche und vertragliche Verpflichtungen, die das Compliance-Management zusammenstellt und dokumentiert. Was daraus folgt, ergänzt das Anforderungspaket.", ref: "BSI-Standard 300-1, Kapitel 2.2 und 3.4.3", more: ["/isms-software/nis2/", "NIS2 und ISMS"] },
+          { id: "early-adopter", term: "Early Adopter", text: "Zielgruppe der Version 1.0 des Standards: erfahrene Institutionen, die Grundschutz++ früh einführen wollen. Die Early-Adopter-Phase läuft laut Meilensteinplan des BSI vom ersten Quartal bis zum 31.12.2027.", ref: "BSI-Standard 300-1, Kapitel 1; Meilensteinplan", more: ["/grundschutz-plus-plus/zeitplan/", "Zeitplan"] },
+          { id: "elementare-gefaehrdungen", term: "Elementare Gefährdungen", text: "47 Gefährdungen (G 0.1 bis G 0.47), die das BSI bei der Herleitung der Anforderungen zugrunde legt. Sie dienen auch als Ausgangspunkt für eigene Risikobetrachtungen.", ref: "BSI-Standard 300-1, Anhang 4", more: ["/funktionen/risikomanagement/", "Risikomanagement"] },
+          { id: "informationsverbund", term: "Informationsverbund", text: "Die Gesamtheit der infrastrukturellen, organisatorischen, personellen und technischen Assets; die inhaltlich-technische Abbildung des Anwendungsbereichs. Ein Anwendungsbereich kann mehrere Informationsverbünde enthalten.", ref: "BSI-Standard 300-1, Kapitel 3.1", more: ["/bsi-standard-300-1/", "BSI-Standard 300-1"] },
+          { id: "interessierte-parteien", term: "Interessierte Parteien", text: "Interne und externe Stakeholder, etwa Kunden, Aufsichtsbehörden oder Mitarbeitende, und ihre Erwartungen an das ISMS. Mit der Institutionsleitung wird festgelegt, welche verbindlichen Verpflichtungen als Anforderungen aufgenommen werden.", ref: "BSI-Standard 300-1, Kapitel 2.4", more: ["/funktionen/erhebung-und-planung/", "Prozessschritt 1 in der Anwendung"] },
+          { id: "mindestkriterien", term: "Mindestkriterien", text: "35 verbindliche Kriterien für die Risikobetrachtung. Das Verfahren selbst ist frei wählbar, muss sie aber erfüllen.", ref: "BSI-Standard 300-1, Kapitel 2.11 und Anhang 3", more: ["/bsi-standard-300-1/", "BSI-Standard 300-1"] },
+          { id: "modalverb", term: "Modalverb", text: "KANN, SOLLTE oder MUSS: Es bestimmt, wie verbindlich eine Anforderung ist und was bei Nichterfüllung folgt. Bei MUSS sind Ausnahmegenehmigung und Risikoakzeptanz nicht möglich.", ref: "BSI-Standard 300-1, Kapitel 4.1.2", more: ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog lesen"] },
+          { id: "nachweis", term: "Nachweis", text: "Was zur Beurteilung der Umsetzung herangezogen wird. Nachweise sind der jeweiligen Maßnahme eindeutig zuzuordnen; bei automatisierter Überprüfung sind Tool, Zeitpunkt und Ergebnis zu dokumentieren.", ref: "BSI-Standard 300-1, Kapitel 4.3", more: ["/funktionen/nachweismanagement/", "Nachweismanagement"] },
+          { id: "oscal", term: "OSCAL", text: "Offenes Datenformat des NIST für Sicherheitsanforderungen, ihre Umsetzung und ihre Prüfung. Das BSI veröffentlicht Grundschutz++ in diesem Format.", ref: "NIST; Stand-der-Technik-Bibliothek des BSI", more: ["/grundschutz-plus-plus/oscal/", "OSCAL in Grundschutz++"] },
+          { id: "parameter", term: "Parameter", text: "Variabel gestaltbare Elemente einer Anforderung, etwa „regelmäßig“. Die Institution konkretisiert sie bei oder nach der Erstellung des Anforderungspakets, sofern keine Blaupause sie vorgibt.", ref: "BSI-Standard 300-1, Kapitel 3.5", more: ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog lesen"] },
+          { id: "praktik", term: "Praktik", text: "Thematische Zusammenfassung von Anforderungen im Anwenderkatalog. Praktiken sind in die Kategorien Methodik, Technisch und Organisatorisch unterteilt und dienen dem besseren Verständnis.", ref: "BSI-Standard 300-1, Kapitel 3", more: ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog lesen"] },
+          { id: "restrisiko", term: "Restrisiko", text: "Das Risiko, das nach der Risikobehandlung verbleibt. Restrisiken werden der Institutionsleitung zur Freigabe vorgelegt.", ref: "BSI-Standard 300-1, Kapitel 4.2.3 und Mindestkriterium 30", more: ["/funktionen/risikomanagement/", "Risikomanagement"] },
+          { id: "schutzbedarf", term: "Schutzbedarf", text: "Für jeden Geschäftsprozess wird je Grundwert (Vertraulichkeit, Integrität, Verfügbarkeit) „normal“ oder „hoch“ festgestellt, orientiert an möglichen Schäden. Bei hohem Schutzbedarf ist eine Risikobetrachtung erforderlich.", ref: "BSI-Standard 300-1, Kapitel 2.6", more: ["/bsi-standard-300-1/", "BSI-Standard 300-1"] },
+          { id: "sicherheitsniveau", term: "Sicherheitsniveau", text: "„normal-SdT“ oder „erhöht“. Anforderungen des Niveaus „erhöht“ enthalten das Modalverb KANN und sind optional zu erfüllen.", ref: "BSI-Standard 300-1, Kapitel 3.4.2", more: ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog lesen"] },
+          { id: "zielobjektkategorie", term: "Zielobjektkategorie", text: "Eine standardisierte Klasse von Assets, etwa Anwendungen oder IT-Systeme, zu der der Anwenderkatalog Anforderungen beschreibt. Ein Asset erhält auch die übergeordneten Kategorien; deren Anforderungen gelten mit.", ref: "BSI-Standard 300-1, Kapitel 3.4.2 und Anhang 1", more: ["/grundschutz-plus-plus/", "Grundschutz++ im Überblick"] },
+        ],
+      },
+    ],
+    cta: { h: "Begriffe im Zusammenhang erleben.", text: "In BlueProceedings ISMS hängen Assets, Anforderungen, Nachweise und Entscheidungen zusammen. Die Startseite zeigt, wie das in der Pre-Alpha aussieht." },
+    next: ["/grundschutz-plus-plus/", "/bsi-standard-300-1/", "/grundschutz-plus-plus/anwenderkatalog/"],
+    sources: [
+      [BSI_STANDARD_300_1, `BSI: ${STANDARD_300_1}`, "Grundlage aller Kapitelangaben in diesem Glossar"],
+      [BSI_GSPP, "BSI: Grundschutz++", "Meilensteinplan (Early-Adopter-Phase)"],
+      [BSI_CONTROL_LAYER, "Stand-der-Technik-Bibliothek: Grundschutz++", "Anwenderkatalog als OSCAL-Datei"],
+      [NIST_OSCAL, "NIST: OSCAL", "Datenformat für Kataloge, Profile, Umsetzung und Prüfung"],
     ],
   },
 };

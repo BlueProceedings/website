@@ -2,9 +2,10 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { homePage, communityPage, inDerAppPage, newsPage, newsPostPage, fachseite, legalPage, errorPage, FACHSEITEN_PFADE, LEGAL_PATHS } from "../src/pages.mjs";
+import { homePage, communityPage, inDerAppPage, newsPage, newsPostPage, fachseite, ueberPage, legalPage, errorPage, FACHSEITEN_PFADE, LEGAL_PATHS } from "../src/pages.mjs";
 import { FACHSEITEN } from "../src/fachseiten.mjs";
-import { SITE } from "../src/content.mjs";
+import { LEGAL_PAGES } from "../src/legal.mjs";
+import { SITE, STARTSEITE_STAND, UEBER_STAND, IN_DER_APP_STAND, COMMUNITY_STAND } from "../src/content.mjs";
 import { PRODUKTIONSBUILD } from "../src/legal.mjs";
 
 if (!/^https:\/\/ko-fi\.com\/[A-Za-z0-9_]+$/.test(SITE.kofi)) throw new Error("SITE.kofi must look like https://ko-fi.com/<name>.");
@@ -63,9 +64,10 @@ const data = readGithubData();
 write("/", homePage({ posts, data }));
 write("/community/", communityPage({ data }));
 write("/neuigkeiten/", newsPage({ posts }));
-write("/funktionen/in-der-app/", inDerAppPage());
+write("/funktionen/in-der-app/", inDerAppPage(posts));
+write("/ueber/", ueberPage());
 for (const post of posts) write(post.path, newsPostPage(post));
-for (const p of FACHSEITEN_PFADE) write(p, fachseite(p));
+for (const p of FACHSEITEN_PFADE) write(p, fachseite(p, posts));
 for (const p of LEGAL_PATHS) write(p, legalPage(p));
 write("404.html", errorPage());
 
@@ -113,12 +115,16 @@ const begriffsfehler = htmlFiles(dist).filter((f) => !f.slice(dist.length).start
 if (begriffsfehler.length) throw new Error("Begriffe abweichend vom BSI-Standard 300-1:\n" + begriffsfehler.join("\n"));
 if (PRODUKTIONSBUILD && htmlFiles(dist).some((f) => readFileSync(f, "utf-8").includes("[Anschrift aus"))) throw new Error("Impressum enthält einen Platzhalter.");
 
-const pages = ["/", "/community/", "/neuigkeiten/", "/funktionen/in-der-app/", ...posts.map((post) => post.path), ...FACHSEITEN_PFADE, ...LEGAL_PATHS];
-const startseitenStand = "2026-11-23";
-const priority = (p) => p === "/" ? "1.0" : p === "/grundschutz-plus-plus/" ? "0.9" : FACHSEITEN[p] ? "0.8" : p === "/community/" || p === "/neuigkeiten/" ? "0.6" : "0.2";
+const pages = ["/", "/community/", "/neuigkeiten/", "/funktionen/in-der-app/", "/ueber/", ...posts.map((post) => post.path), ...FACHSEITEN_PFADE, ...LEGAL_PATHS];
+// Eine Quelle je Seite für lastmod: Prüfdatum der Fachseite, Beitragsdatum oder Stand der Seite selbst.
+const lastmodVon = (p) => FACHSEITEN[p] ? (FACHSEITEN[p].modified ?? FACHSEITEN[p].asOf)
+  : LEGAL_PAGES[p] ? LEGAL_PAGES[p].modified
+  : posts.find((post) => post.path === p)?.date
+  ?? { "/": STARTSEITE_STAND, "/community/": COMMUNITY_STAND, "/funktionen/in-der-app/": IN_DER_APP_STAND, "/ueber/": UEBER_STAND, "/neuigkeiten/": posts[0]?.date }[p];
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => {
-  const lastmod = FACHSEITEN[p]?.modified ?? posts.find((post) => post.path === p)?.date ?? (p === "/" ? startseitenStand : undefined);
-  return `  <url><loc>${SITE.url}${p}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<priority>${priority(p)}</priority></url>`;
+  const lastmod = lastmodVon(p);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod ?? "")) throw new Error(`Sitemap: kein gültiges Änderungsdatum für ${p}.`);
+  return `  <url><loc>${SITE.url}${p}</loc><lastmod>${lastmod}</lastmod></url>`;
 }).join("\n")}\n</urlset>\n`);
 const KI_CRAWLER = [
   "GPTBot", "OAI-SearchBot", "ChatGPT-User",

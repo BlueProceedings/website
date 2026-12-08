@@ -1,25 +1,13 @@
 {
-  "staleReport": {
-    "src": "/images/app/staleReport.webp",
-    "w": 2160,
-    "h": 1350,
-    "mark": {
-      "x": 0.2278,
-      "y": 0.1061,
-      "w": 0.7444,
-      "h": 0.692
-    },
-    "weiter": false
-  },
   "informationDomainTemplates": {
     "src": "/images/app/informationDomainTemplates.webp",
     "w": 2160,
     "h": 1350,
     "mark": {
-      "x": 0.2278,
-      "y": 0.1689,
-      "w": 0.7444,
-      "h": 0.7956
+      "x": 0.2424,
+      "y": 0.42,
+      "w": 0.7153,
+      "h": 0.1733
     },
     "weiter": false
   },
@@ -28,10 +16,10 @@
     "w": 2160,
     "h": 1350,
     "mark": {
-      "x": 0.2278,
-      "y": 0.3568,
-      "w": 0.3667,
-      "h": 0.6078
+      "x": 0.2424,
+      "y": 0.2967,
+      "w": 0.7153,
+      "h": 0.6444
     },
     "weiter": false
   },
@@ -43,7 +31,7 @@
       "x": 0.2764,
       "y": 0.1067,
       "w": 0.6611,
-      "h": 0.2017
+      "h": 0.45
     },
     "weiter": false
   },
@@ -52,10 +40,10 @@
     "w": 2160,
     "h": 1350,
     "mark": {
-      "x": 0.2278,
-      "y": 0.49,
-      "w": 0.7444,
-      "h": 0.43
+      "x": 0.2431,
+      "y": 0.2478,
+      "w": 0.727,
+      "h": 0.6089
     },
     "weiter": false
   },
@@ -65,11 +53,11 @@
     "h": 1350,
     "mark": {
       "x": 0.2,
-      "y": 0.1606,
+      "y": 0.1067,
       "w": 0.8,
-      "h": 0.8394
+      "h": 0.5326
     },
-    "weiter": true
+    "weiter": false
   },
   "blueprintRules": {
     "src": "/images/app/blueprintRules.webp",
@@ -77,9 +65,9 @@
     "h": 1350,
     "mark": {
       "x": 0.2,
-      "y": 0.1069,
+      "y": 0.107,
       "w": 0.8,
-      "h": 0.8931
+      "h": 0.893
     },
     "weiter": true
   },
@@ -88,10 +76,10 @@
     "w": 2160,
     "h": 1350,
     "mark": {
-      "x": 0.2278,
-      "y": 0.2622,
-      "w": 0.7444,
-      "h": 0.5244
+      "x": 0.2424,
+      "y": 0.35,
+      "w": 0.7153,
+      "h": 0.3433
     },
     "weiter": false
   },
@@ -103,9 +91,9 @@
       "x": 0.2278,
       "y": 0.1067,
       "w": 0.7444,
-      "h": 0.8933
+      "h": 0.4644
     },
-    "weiter": true
+    "weiter": false
   },
   "planVsActual": {
     "src": "/images/app/planVsActual.webp",
@@ -115,9 +103,9 @@
       "x": 0.2278,
       "y": 0.1061,
       "w": 0.7444,
-      "h": 0.8939
+      "h": 0.7094
     },
-    "weiter": true
+    "weiter": false
   },
   "incidentTimeline": {
     "src": "/images/app/incidentTimeline.webp",
@@ -131,27 +119,51 @@
     },
     "weiter": true
   },
+  "riskPath": {
+    "src": "/images/app/riskPath.webp",
+    "w": 2160,
+    "h": 1350,
+    "mark": {
+      "x": 0.2,
+      "y": 0.1067,
+      "w": 0.8,
+      "h": 0.6444
+    },
+    "weiter": false
+  },
+  "riskFile": {
+    "src": "/images/app/riskFile.webp",
+    "w": 2160,
+    "h": 1350,
+    "mark": {
+      "x": 0.2278,
+      "y": 0.1061,
+      "w": 0.7444,
+      "h": 0.8939
+    },
+    "weiter": true
+  },
+  "deputyPlan": {
+    "src": "/images/app/deputyPlan.webp",
+    "w": 2160,
+    "h": 1350,
+    "mark": {
+      "x": 0.2313,
+      "y": 0.1322,
+      "w": 0.7375,
+      "h": 0.5789
+    },
+    "weiter": false
+  },
   "preparednessOverview": {
     "src": "/images/app/preparednessOverview.webp",
     "w": 2160,
     "h": 1350,
     "mark": {
       "x": 0.2278,
-      "y": 0.1067,
+      "y": 0.2278,
       "w": 0.7444,
-      "h": 0.8933
-    },
-    "weiter": true
-  },
-  "impactGraph": {
-    "src": "/images/app/impactGraph.webp",
-    "w": 2160,
-    "h": 1350,
-    "mark": {
-      "x": 0.2396,
-      "y": 0.1071,
-      "w": 0.7208,
-      "h": 0.8929
+      "h": 0.7722
     },
     "weiter": true
   },
@@ -163,44 +175,32 @@
       "x": 0.2424,
       "y": 0.1067,
       "w": 0.7153,
-      "h": 0.7154
-    },
-    "weiter": false
-  },
-  "riskPath": {
-    "src": "/images/app/riskPath.webp",
-    "w": 2160,
-    "h": 1350,
-    "mark": {
-      "x": 0.2,
-      "y": 0.1467,
-      "w": 0.8,
-      "h": 0.8199
-    },
-    "weiter": false
-  },
-  "riskFile": {
-    "src": "/images/app/riskFile.webp",
-    "w": 2160,
-    "h": 1350,
-    "mark": {
-      "x": 0.2278,
-      "y": 0.1066,
-      "w": 0.7444,
-      "h": 0.8934
+      "h": 0.8933
     },
     "weiter": true
   },
-  "deputyPlan": {
-    "src": "/images/app/deputyPlan.webp",
+  "impactGraph": {
+    "src": "/images/app/impactGraph.webp",
     "w": 2160,
     "h": 1350,
     "mark": {
-      "x": 0.2979,
-      "y": 0.1063,
-      "w": 0.6042,
-      "h": 0.8937
+      "x": 0.5403,
+      "y": 0.0089,
+      "w": 0.4326,
+      "h": 0.9911
     },
     "weiter": true
+  },
+  "staleReport": {
+    "src": "/images/app/staleReport.webp",
+    "w": 2160,
+    "h": 1350,
+    "mark": {
+      "x": 0.2396,
+      "y": 0.1067,
+      "w": 0.7208,
+      "h": 0.2644
+    },
+    "weiter": false
   }
 }

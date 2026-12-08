@@ -2,9 +2,11 @@
 title: Schritt 1: Erhebung und Planung
 date: 2026-10-28
 series: Grundschutz++ in fünf Schritten
-teaser: Der BSI-Standard 300-1 in fünf Schritten, heute Schritt 1: was überzeugt, wo es hakt und wie BlueProceedings ISMS die Arbeit verteilt.
+teaser: Überblick über Prozessschritt 1 des BSI-Standards 300-1 als Karussell: was überzeugt, wo es hakt und wie BlueProceedings ISMS die Arbeit verteilt.
 linkedin_url: https://lnkd.in/p/eeZkrcxW
 published: true
+thema: /funktionen/erhebung-und-planung/
+einordnung: Dieser Beitrag gibt den Überblick über Prozessschritt 1. Alle elf Teilschritte mit Bildern aus der Pre-Alpha beschreibt die Seite <a href="/funktionen/erhebung-und-planung/">Prozessschritt 1: Erhebung und Planung</a>.
 slides: schritt-1
 pdf: BlueProceedings-ISMS-Schritt-1.pdf
 pdf_size: 4 MB
@@ -34,16 +36,16 @@ BlueProceedings ISMS verteilt deshalb die Arbeit, ohne die Verantwortung zu verw
 
 So liegt Schritt 1 an einem Ort statt in zwanzig Dateien. Das Karussell zeigt, wie es aussieht (Demodaten).
 
-Plant ihr Schritt 1 gerade? Dann schick den Beitrag der Person, die ihn bei euch freigeben muss.
+Planen Sie Schritt 1 gerade? Dann schicken Sie den Beitrag der Person, die ihn bei Ihnen freigeben muss.
 
 Mehr zum Projekt und zur Testphase ab 11.11.: blueproceedings.de
 
 #ISMS #Informationssicherheit #Grundschutz
 
 @@ kommentar
-Danke fürs Lesen! BlueProceedings ISMS entsteht in meiner Freizeit, made in Germany, aus der ISMS-Praxis für die ISMS-Praxis. Hinter dem Projekt steht kein Werbebudget. Deshalb bitte ich euch um Unterstützung: Teilt den Beitrag mit allen, die gerade an Grundschutz++ arbeiten, und folgt der Seite von BlueProceedings. Dort geht es mit Schritt 2 weiter.
+Danke fürs Lesen! BlueProceedings ISMS entsteht in meiner Freizeit, made in Germany, aus der ISMS-Praxis für die ISMS-Praxis. Hinter dem Projekt steht kein Werbebudget. Deshalb bitte ich Sie um Unterstützung: Teilen Sie den Beitrag mit allen, die gerade an Grundschutz++ arbeiten, und folgen Sie der Seite von BlueProceedings. Dort geht es mit Schritt 2 weiter.
 
-Mich interessiert: Wie löst ihr die Teilschritte von Schritt 1 momentan? Und vor allem: Gibt eure Leitung jedes Risiko frei, unabhängig von seiner Bewertung? Ich freue mich über Erfahrungen und Widerspruch.
+Mich interessiert: Wie lösen Sie die Teilschritte von Schritt 1 momentan? Und vor allem: Gibt Ihre Leitung jedes Risiko frei, unabhängig von seiner Bewertung? Ich freue mich über Erfahrungen und Widerspruch.
 
 Die Methodik in fünf Schritten: https://blueproceedings.de/bsi-standard-300-1/
 Projekt ansehen: https://blueproceedings.de/

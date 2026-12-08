@@ -2,9 +2,11 @@
 title: Prozessschritt 1 im Detail
 date: 2026-11-01
 series: Grundschutz++ in fünf Schritten
-teaser: Alle elf Teilschritte von Prozessschritt 1 des BSI-Standards 300-1: was der Standard verlangt und wie BlueProceedings ISMS es umsetzt.
+teaser: Karussell zu den elf Teilschritten von Prozessschritt 1 (Kapitel 2.1 bis 2.11): Anforderung des BSI-Standards 300-1 und Umsetzung in BlueProceedings ISMS.
 linkedin_url: https://lnkd.in/p/eNyMUVX5
 published: true
+thema: /funktionen/erhebung-und-planung/
+einordnung: Dieser Beitrag vertieft den <a href="/neuigkeiten/schritt-1-erhebung-und-planung/">Überblick zu Schritt 1</a>. Die vollständige Fassung steht auf der Seite <a href="/funktionen/erhebung-und-planung/">Prozessschritt 1: Erhebung und Planung</a>.
 slides: prozessschritt-1-im-detail
 pdf: BlueProceedings-ISMS-Prozessschritt-1-im-Detail.pdf
 pdf_size: 3,3 MB
@@ -13,7 +15,7 @@ slide_titles: Prozessschritt 1 im Detail. | Elf Teilschritte, vier im Fokus. | V
 
 @@ beitrag
 Ich baue ein ISMS-Tool für Grundschutz++.
-Wie viele Entscheidungen sind bei euch nur noch „historisch gewachsen“? Und wer merkt es, wenn der Grund dafür wegfällt?
+Wie viele Entscheidungen sind bei Ihnen nur noch „historisch gewachsen“? Und wer merkt es, wenn der Grund dafür wegfällt?
 
 Nach dem Überblick im letzten Beitrag heute alle elf Teilschritte von Prozessschritt 1 (Kap. 2): was der BSI-Standard 300-1 verlangt und wie BlueProceedings ISMS es umsetzt. Schwerpunkt sind die ersten vier. Sie klären vor der ersten Maßnahme: Was wirkt auf uns? Was müssen wir einhalten? Wofür gilt das ISMS? Wer erwartet was?
 
@@ -41,8 +43,8 @@ Mehr Aufwand als eine Liste? Am Anfang ja. Dafür heißt die Antwort im Audit ni
 
 Heute das Was und Warum, im nächsten Beitrag das Wie: How-To „Prozessschritt 1 – Erhebung und Planung“. Von der leeren Instanz bis zum abgeschlossenen Prozessschritt 1, in welcher Reihenfolge und wo das ISMS-Tool hilft, es besser zu machen.
 
-Wo haltet ihr heute fest, warum eine Entscheidung so getroffen wurde?
+Wo halten Sie heute fest, warum eine Entscheidung so getroffen wurde?
 
-11.11., 17 Uhr: Vorstellung des ISMS-Tools per Videokonferenz, wenn genug Interesse besteht. Wer dabei sein will, schreibt mir eine Nachricht, der Link folgt. Am selben Tag startet die Testphase: blueproceedings.de
+11.11., 17 Uhr: Vorstellung des ISMS-Tools per Videokonferenz, wenn genug Interesse besteht. Wer dabei sein möchte, schreibt mir eine Nachricht, der Link folgt. Am selben Tag startet die Testphase: blueproceedings.de
 
 #ISMS #Informationssicherheit #Grundschutz

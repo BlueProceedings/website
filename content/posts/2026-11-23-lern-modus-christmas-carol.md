@@ -5,12 +5,14 @@ series: Lern-Modus
 teaser: Eine Weihnachtsgeschichte vom Nordpol führt tief in BlueProceedings ISMS. Gesucht werden Testende mit eigener Testinstanz.
 linkedin_url: https://lnkd.in/p/emrb43y2
 published: true
+thema: /funktionen/learn-while-using/
+einordnung: Was der Lern-Modus ist und wie er mit Einrichtungsassistent und Feldhilfe zusammenspielt, steht auf der Seite <a href="/funktionen/learn-while-using/">Lern-Modus</a>.
 image: christmas-carol/lern-modus-christmas-carol.jpg
 image_alt: Einführungsdialog des Lern-Modus „Das ISMS im Schuhkarton: wie der Weihnachtsmann zum Scrooge wurde“ über der unscharf dargestellten Anwendung „Heiligabend – Bescherung in 31 Tagen“.
 ---
 
 @@ beitrag
-Wollt ihr eine Weihnachtsgeschichte hören?
+Möchten Sie eine Weihnachtsgeschichte hören?
 
 Am Nordpol läuft die Bescherung auf Hochtouren. Das ISMS liegt in Excel-Listen, Mail-Anhängen und einem Schuhkarton voller Zettel. Es kann doch nur gut laufen, oder? Doch wo ist die Brav-Liste gelandet?
 
@@ -22,7 +24,7 @@ Der Lern-Modus und die Anwendung sind noch nicht fertig. Gerade deshalb suche ic
 
 Jede Testperson bekommt eine eigene Testinstanz. Bis Ende November ist noch eine frei, für Dezember sind zehn weitere geplant.
 
-Wenn ihr die Anwendung testen und ehrliches Feedback geben wollt, schreibt mir kurz eure Rolle und Organisationsart.
+Wenn Sie die Anwendung testen und ehrliches Feedback geben möchten, schreiben Sie mir kurz Ihre Rolle und Organisationsart.
 
 BlueProceedings ISMS ist mein privates Projekt. Ich spreche hier nicht für meinen Arbeitgeber.
 

@@ -1,4 +1,4 @@
-import { SITE, github, INTEREST_MAIL, AREAS, AREA_START, TIMELINE, GAPS, IMAGES, APP_ORT, FEATURES, CHAIN, ROLES, FAQ, COMMUNITY_KINDS, SUBMISSION_STEPS, SUBMISSION_PRIVACY, LIABILITY, DISCUSSION_CATEGORIES, INDEPENDENCE, TEST_PHASE, B2B_HINWEIS, ALPHA_LIZENZ, UNTERSTUETZUNG, DATENFLUSS, MODELLHINWEIS, VORSTELLUNG, vorstellungAktiv } from "./content.mjs";
+import { SITE, STARTSEITE_STAND, UEBER_STAND, IN_DER_APP_STAND, github, INTEREST_MAIL, AREAS, AREA_START, TIMELINE, GAPS, IMAGES, APP_ORT, FEATURES, CHAIN, ROLES, FAQ, COMMUNITY_KINDS, SUBMISSION_STEPS, SUBMISSION_PRIVACY, LIABILITY, DISCUSSION_CATEGORIES, INDEPENDENCE, TEST_PHASE, B2B_HINWEIS, ALPHA_LIZENZ, UNTERSTUETZUNG, DATENFLUSS, MODELLHINWEIS, VORSTELLUNG, vorstellungAktiv } from "./content.mjs";
 import { LEGAL_PAGES } from "./legal.mjs";
 import { FACHSEITEN, FACHSEITEN_PFADE, THEMEN, STANDARD_300_1 } from "./fachseiten.mjs";
 import { PRODUKT_THEMEN } from "./seo-pages.mjs";
@@ -12,6 +12,18 @@ const APP_ANSICHTEN = (() => { try { return JSON.parse(fs.readFileSync(new URL("
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ico = (id, cls = "") => `<svg class="ico ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const formatDate = (iso) => { const [y, m, d] = iso.split("-"); return `${d}.${m}.${y}`; };
+
+const UEBER_BESCHREIBUNG = "Wer hinter BlueProceedings ISMS steht, wo das Projekt steht und welche Fakten gelten: Hersteller, Sitz, Betrieb, Datenhaltung, Lizenz und Zeitplan.";
+const ORG_ID = `${SITE.url}/#organization`;
+const WEB_ID = `${SITE.url}/#website`;
+const PERSON_ID = `${SITE.url}/ueber/#person`;
+const LOGO_URL = `${SITE.url}/images/logo-512.png`;
+const orgRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: SITE.company, url: SITE.url, logo: LOGO_URL });
+const personRef = () => ({ "@type": "Person", "@id": PERSON_ID, name: SITE.founder, url: `${SITE.url}/ueber/` });
+const webRef = () => ({ "@type": "WebSite", "@id": WEB_ID, name: SITE.name, url: SITE.url });
+// Titel: Markenzusatz nur, wenn der Titel dann höchstens 60 Zeichen hat.
+export const seitenTitel = (titel) => (`${titel} | ${SITE.company}`.length <= 60 ? `${titel} | ${SITE.company}` : titel);
+
 
 const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 100 100">
@@ -74,6 +86,7 @@ const NAV_GRUPPEN = [
       ["/grundschutz-plus-plus/umsetzung/", "Umsetzung", "Der erste Durchlauf in zehn Schritten"],
       ["/grundschutz-plus-plus/anwenderkatalog/", "Anwenderkatalog", "Anforderungen, Praktiken und Parameter"],
       ["/grundschutz-plus-plus/oscal/", "OSCAL erklärt", "Maschinenlesbare Anforderungen"],
+      ["/grundschutz-plus-plus/glossar/", "Glossar", "Begriffe des BSI-Standards 300-1"],
       ["/grundschutz-plus-plus/it-grundschutz-migration/", "Umstieg", "Vom IT-Grundschutz zu Grundschutz++"],
       ["/grundschutz-plus-plus/zeitplan/", "Zeitplan", "Veröffentlichung und Übergangsphase"],
     ],
@@ -162,7 +175,7 @@ function pageFoot() {
 <footer>
   <div class="wrap">
     <span>© ${year} BlueProceedings · Bonn</span>
-    <nav aria-label="Fußnavigation"><a href="/grundschutz-plus-plus/">Grundschutz++</a><a href="/#testinstanz">Testen und Download</a><a href="/#fragen">Fragen</a><a href="/#ueber">Über</a><a href="${SITE.linkedin}" rel="noopener">LinkedIn</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/barrierefreiheit/">Barrierefreiheit</a><a href="/lizenzen/">Herkunft und Lizenzen</a><a href="${SITE.kofi}" rel="noopener">Projekt unterstützen</a></nav>
+    <nav aria-label="Fußnavigation"><a href="/grundschutz-plus-plus/">Grundschutz++</a><a href="/#testinstanz">Testen und Download</a><a href="/#fragen">Fragen</a><a href="/ueber/">Über</a><a href="${SITE.linkedin}" rel="noopener">LinkedIn</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/barrierefreiheit/">Barrierefreiheit</a><a href="/lizenzen/">Herkunft und Lizenzen</a><a href="${SITE.kofi}" rel="noopener">Projekt unterstützen</a></nav>
     <span>Keine eigenen Analyse- oder Marketing-Cookies, kein eigenes Besuchertracking</span>
   </div>
 </footer>
@@ -232,12 +245,12 @@ ${AREAS.map((b) => `<div class="pane sizer" aria-hidden="true"><header><span cla
 </div>`;
 }
 
-function postCard(p) {
+function postCard(p, h = "h2") {
   return `<article class="post">
 <div class="cover" aria-hidden="true">${ico("logo")}<span class="kicker">${esc(p.series || "Beitrag")}</span><b>${esc(p.title)}</b></div>
 <div class="body">
 <header><time datetime="${p.date}">${formatDate(p.date)}</time><span>BlueProceedings</span></header>
-<h2 class="sr">${esc(p.title)}</h2>
+<${h} class="sr">${esc(p.title)}</${h}>
 <p>${esc(p.teaser)}</p>
 <a href="${esc(p.path)}">Beitrag lesen<span class="sr"> (${esc(p.title)})</span> →</a>
 </div>
@@ -280,7 +293,7 @@ function postSections(body) {
   return sections;
 }
 
-const smallScreenNote = () => `<p class="small-note" role="note">${ico("i-window")}<span><b>Auf kleineren Bildschirmen:</b> Wischt seitlich, um weitere App-Bilder anzusehen. Tippt auf ein Bild, um es in voller Größe zu öffnen und zu vergrößern.</span></p>`;
+const smallScreenNote = () => `<p class="small-note" role="note">${ico("i-window")}<span><b>Auf kleineren Bildschirmen:</b> Wischen Sie seitlich, um weitere App-Bilder anzusehen. Tippen Sie auf ein Bild, um es in voller Größe zu öffnen und zu vergrößern.</span></p>`;
 
 function postBody(beitrag, teaser) {
   if (!beitrag) return `<div class="prose"><p>${esc(teaser)}</p></div>`;
@@ -303,11 +316,12 @@ function postStory(p, heading = "h2") {
 <span class="kicker">${esc(p.series || "Beitrag")}</span>
 <${heading}>${esc(p.title)}</${heading}>
 ${p.teaser ? `<p class="story-lede">${esc(p.teaser)}</p>` : ""}
+${p.einordnung ? `<p class="muted">${p.einordnung}</p>` : ""}
 <p class="story-meta"><time datetime="${p.date}">${formatDate(p.date)}</time> · ${p.slides ? `Karussell mit ${titles.length} Folien auf LinkedIn` : "Beitrag auf LinkedIn"}</p>
 <a class="btn ghost small" href="${esc(p.linkedin_url)}" rel="noopener">${ico("i-in")}Auf LinkedIn ansehen<span class="sr"> (${esc(p.title)})</span> ↗</a>
 </header>
 ${p.image ? `<figure class="story-image"><img src="/images/news/${esc(p.image)}" width="1200" height="627" alt="${esc(p.image_alt ?? "")}" loading="eager" fetchpriority="high"><figcaption>Fiktive Demo-Daten aus der Pre-Alpha</figcaption></figure>` : ""}
-${slides ? `<section class="story-slides" aria-label="Karussell, ${titles.length} Folien"><ol class="slides" tabindex="0">${slides}</ol><p class="hint">Wischt oder scrollt durch die Folien. Zum Vergrößern könnt ihr eine Folie antippen oder anklicken. Alle Bilder zeigen fiktive Demodaten. ${p.pdf ? `<a href="/images/news/${esc(p.slides)}/${esc(p.pdf)}" rel="noopener">Karussell als PDF öffnen</a>${p.pdf_size ? ` (${esc(p.pdf_size)})` : ""}` : ""}</p></section>` : ""}
+${slides ? `<section class="story-slides" aria-label="Karussell, ${titles.length} Folien"><ol class="slides" tabindex="0">${slides}</ol><p class="hint">Wischen oder scrollen Sie durch die Folien. Zum Vergrößern können Sie eine Folie antippen oder anklicken. Alle Bilder zeigen fiktive Demodaten. ${p.pdf ? `<a href="/images/news/${esc(p.slides)}/${esc(p.pdf)}" rel="noopener">Karussell als PDF öffnen</a>${p.pdf_size ? ` (${esc(p.pdf_size)})` : ""}` : ""}</p></section>` : ""}
 <div class="story-cols">
 <section class="story-post" aria-label="Text des Beitrags">
 <${subheading} class="label">Der Beitrag</${subheading}>
@@ -321,13 +335,13 @@ ${kommentar ? `<aside class="story-comment" aria-label="Erster Kommentar">
 </article>`;
 }
 
-function postList(posts, max) {
+function postList(posts, max, h = "h2") {
   const list = max ? posts.slice(0, max) : posts;
   if (!list.length && max) return "";
   if (!list.length) {
     return `<div class="empty"><p><b>Noch keine Beiträge.</b> Die Reihe startet auf der LinkedIn-Seite von BlueProceedings. Neue Beiträge erscheinen hier, sobald sie veröffentlicht sind.</p></div>`;
   }
-  return `<div class="news">${list.map(postCard).join("")}</div>`;
+  return `<div class="news">${list.map((p) => postCard(p, h)).join("")}</div>`;
 }
 
 function storyList(posts) {
@@ -350,7 +364,7 @@ function downloadSection(data) {
     : `<p class="dl-status"><b>Verfügbar ab ${SITE.firstRelease}</b></p><p>Docker-Container und Installationsanleitung erscheinen mit der ersten Version. Bis dahin zeigen die Beiträge auf LinkedIn, was entsteht.</p>`;
   return `<section class="band alt" id="download" aria-labelledby="dl-title">
 <div class="wrap">
-${sectionHead("", "Läuft bei euch. Die Produktdaten bleiben im Standardbetrieb auf eurer Infrastruktur.", "dl-title", DATENFLUSS)}
+${sectionHead("", "Läuft bei Ihnen. Die Produktdaten bleiben im Standardbetrieb auf Ihrer Infrastruktur.", "dl-title", DATENFLUSS)}
 <div class="download">
 <div>
 <div class="coming${rel ? " released" : ""}">
@@ -372,7 +386,7 @@ ${sectionHead("", "Läuft bei euch. Die Produktdaten bleiben im Standardbetrieb 
 ${vorstellungBlock()}
 ${rel ? "" : `<section class="test-phase" id="testinstanz" aria-labelledby="test-title">
 <div><h3 id="test-title">Vorher testen: Testinstanz für die Testphase</h3>
-<p>Wir suchen Menschen aus der ISMS-Praxis, die ausprobieren und offen sagen, was fehlt, hakt oder unklar ist; auch der <a href="/funktionen/learn-while-using/">Lern-Modus</a> mit der Geschichte „Christmas Carol“ ist noch nicht fertig. Bewerbt euch mit eurer Rolle und der Art eurer Organisation. Die Auswahl erfolgt manuell; eine Bewerbung begründet keinen Anspruch auf Teilnahme, Support oder eine spätere Lizenz. Getestet wird mit Übungsdaten, nicht mit dem echten ISMS. Die Testinstanzen sind gehostet; das Produkt selbst läuft nach dem Download auf eurer eigenen Infrastruktur. Wie wir mit Bewerbungen umgehen, steht in der <a href="/datenschutz/#alpha">Datenschutzerklärung</a>.</p></div>
+<p>Wir suchen Menschen aus der ISMS-Praxis, die ausprobieren und offen sagen, was fehlt, hakt oder unklar ist; auch der <a href="/funktionen/learn-while-using/">Lern-Modus</a> mit der Geschichte „Christmas Carol“ ist noch nicht fertig. Bewerben Sie sich mit Ihrer Rolle und der Art Ihrer Organisation. Die Auswahl erfolgt manuell; eine Bewerbung begründet keinen Anspruch auf Teilnahme, Support oder eine spätere Lizenz. Getestet wird mit Übungsdaten, nicht mit dem echten ISMS. Die Testinstanzen sind gehostet; das Produkt selbst läuft nach dem Download auf Ihrer eigenen Infrastruktur. Wie wir mit Bewerbungen umgehen, steht in der <a href="/datenschutz/#alpha">Datenschutzerklärung</a>.</p></div>
 <a class="btn primary" href="${TEST_PHASE.mail}">${ico("i-mail")}Für die Testphase bewerben</a>
 </section>`}
 </div>
@@ -391,7 +405,7 @@ ${list}
 </div>`;
 }
 
-const RULE = `<div class="side-card rule"><h3>Eine Regel vorab</h3><p>Keine echten Unternehmensdaten, keine Namen, keine vertraulichen Sicherheitsdetails. Beschreibt alles so, dass niemand auf eure Institution schließen kann. BlueProceedings ISMS prüft Vorlagen vor der Einreichung auf solche Angaben, aber ein Muster ist keine Garantie.</p><a href="/community/#datenschutz">Was beim Einreichen mit euren Daten passiert</a></div>`;
+const RULE = `<div class="side-card rule"><h3>Eine Regel vorab</h3><p>Keine echten Unternehmensdaten, keine Namen, keine vertraulichen Sicherheitsdetails. Beschreiben Sie alles so, dass niemand auf Ihre Institution schließen kann. BlueProceedings ISMS prüft Vorlagen vor der Einreichung auf solche Angaben, aber ein Muster ist keine Garantie.</p><a href="/community/#datenschutz">Was beim Einreichen mit Ihren Daten passiert</a></div>`;
 
 
 const SCHRITT1 = [
@@ -443,9 +457,10 @@ ${sectionHead("", "Häufige Fragen", "faq-title", `Was hier nicht steht, beantwo
 }
 
 const HOME_LD = [
-  { "@context": "https://schema.org", "@type": "Organization", name: SITE.company, url: SITE.url, email: SITE.mail, logo: `${SITE.url}/favicon.svg`, sameAs: [SITE.linkedin, github()], address: { "@type": "PostalAddress", addressLocality: "Bonn", addressCountry: "DE" } },
-  { "@context": "https://schema.org", "@type": "SoftwareApplication", name: SITE.name, url: SITE.url, applicationCategory: "BusinessApplication", operatingSystem: "Self-hosted environment using Docker", inLanguage: "de", publisher: { "@type": "Organization", name: SITE.company }, description: "ISMS-Software für BSI Grundschutz++ mit OSCAL-Katalogverwaltung, Risikomanagement, Nachweisen, Berichtswesen und BCM. On-Premises per Docker; derzeit Pre-Alpha." },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) },
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": WEB_ID, name: SITE.name, alternateName: [SITE.company, "blueproceedings.de"], url: SITE.url, inLanguage: "de", publisher: { "@id": ORG_ID } },
+  { "@context": "https://schema.org", "@type": "Organization", "@id": ORG_ID, name: SITE.company, url: SITE.url, email: SITE.mail, logo: LOGO_URL, sameAs: [SITE.linkedin, github()], address: { "@type": "PostalAddress", addressLocality: "Bonn", addressCountry: "DE" }, founder: { "@id": PERSON_ID } },
+  { "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": `${SITE.url}/#software`, name: SITE.name, url: SITE.url, applicationCategory: "BusinessApplication", operatingSystem: "Docker (On-Premises)", inLanguage: "de", publisher: { "@id": ORG_ID }, description: "ISMS-Software für BSI Grundschutz++ mit OSCAL-Katalogverwaltung, Risikomanagement, Nachweisen, Berichtswesen und BCM. On-Premises per Docker; derzeit Pre-Alpha." },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a.replace(/<[^>]+>/g, "") } })) },
 ];
 
 const supportSection = () => `<section class="band support" id="unterstuetzen" aria-labelledby="sup-title">
@@ -453,14 +468,14 @@ const supportSection = () => `<section class="band support" id="unterstuetzen" a
 <div class="stack">
 <span class="eyebrow">Freiwillig, ohne Gegenleistung</span>
 <h2 id="sup-title">Helft mit, dass <span class="nw">BlueProceedings ISMS</span> fertig wird.</h2>
-<p class="about-lead">Ein ISMS, das mitläuft, entsteht nicht nebenbei. Je mehr Zeit in dieses Projekt fließen kann, desto sorgfältiger wird das Ergebnis. Deshalb die Bitte: Wenn euch der Ansatz etwas wert ist, unterstützt das Projekt.</p>
+<p class="about-lead">Ein ISMS, das mitläuft, entsteht nicht nebenbei. Je mehr Zeit in dieses Projekt fließen kann, desto sorgfältiger wird das Ergebnis. Deshalb die Bitte: Wenn Ihnen der Ansatz etwas wert ist, unterstützen Sie das Projekt.</p>
 <p>Unterstützung ist freiwillig und nie Voraussetzung, um BlueProceedings ISMS auszuprobieren oder zu nutzen. Sie begründet keinen Anspruch auf Funktionen, Support, Verfügbarkeit oder einen Veröffentlichungstermin.</p>
 <div class="hero-actions"><a class="btn ghost" href="${SITE.kofi}" rel="noopener">${ico("i-heart")}Projekt unterstützen</a></div>
-<p class="muted small">Ihr wechselt dabei zu Ko-fi, einem externen Anbieter. Hinweise dazu stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+<p class="muted small">Sie wechseln dabei zu Ko-fi, einem externen Anbieter. Hinweise dazu stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
 </div>
-<ul class="support-list" aria-label="Wofür eure Unterstützung stehen kann">
+<ul class="support-list" aria-label="Wofür Ihre Unterstützung stehen kann">
 <li>${ico("i-box")}<div><b>Ein eigenständiges Produkt</b><span>Ein Werkzeug, das aus der ISMS-Praxis kommt und unabhängig entwickelt wird.</span></div></li>
-<li>${ico("i-layers")}<div><b>Datenhoheit bleibt bei euch</b><span>Der Betrieb auf eigener Infrastruktur ist aufwendiger zu bauen und zu prüfen als ein Dienst, den man einfach betreibt.</span></div></li>
+<li>${ico("i-layers")}<div><b>Datenhoheit bleibt bei Ihnen</b><span>Der Betrieb auf eigener Infrastruktur ist aufwendiger zu bauen und zu prüfen als ein Dienst, den man einfach betreibt.</span></div></li>
 <li>${ico("i-loop")}<div><b>Sorgfalt statt Eile</b><span>Mehr Zeit für Tests, Dokumentation und saubere Nachweise, damit „veraltet“ auch wirklich als veraltet erscheint.</span></div></li>
 <li>${ico("i-chat")}<div><b>Raum für die Community</b><span>Vorlagen prüfen, Rückmeldungen auswerten und Erfahrungen aus der Praxis sauber einarbeiten.</span></div></li>
 </ul>
@@ -478,8 +493,8 @@ const featureCards = () => `<ul class="feat-cards">${FEATURES.map((f) => { const
 
 export function homePage({ posts, data }) {
   return pageHead({
-    title: "BlueProceedings ISMS: Tool für BSI-Standard 300-1",
-    description: "ISMS-Tool für Grundschutz++ nach BSI-Standard 300-1: Anforderungen, Risiken und Nachweise verknüpfen. Läuft On-Premises per Docker, Pre-Alpha.",
+    title: "ISMS-Software für Grundschutz++ | BlueProceedings ISMS",
+    description: "Grundschutz++ nach BSI-Standard 300-1 umsetzen: Anforderungen, Risiken und Nachweise in einem ISMS-Werkzeug verknüpfen. On-Premises, Pre-Alpha.",
     path: "/",
     jsonld: HOME_LD,
   }) + `
@@ -492,7 +507,7 @@ export function homePage({ posts, data }) {
 <div class="hero-actions"><a class="btn primary" href="/#testinstanz">Testinstanz anfragen</a><a class="btn ghost" href="#funktionen">So sieht es aus</a></div>
 <p class="hero-note">${TEST_PHASE.stand}</p>
 ${vorstellungHinweis()}
-<ul class="hero-facts">${["Läuft bei euch: Docker, ohne Hersteller-Cloud", `Erste Version für ${SITE.firstRelease} geplant`].map((f) => `<li>${ico("i-check")}${f}</li>`).join("")}</ul>
+<ul class="hero-facts">${["Läuft bei Ihnen: Docker, ohne Hersteller-Cloud", `Erste Version für ${SITE.firstRelease} geplant`].map((f) => `<li>${ico("i-check")}${f}</li>`).join("")}</ul>
 ${smallScreenNote()}
 </div>
 ${perimeter()}
@@ -502,10 +517,10 @@ ${perimeter()}
 
 <section class="band alt paths" aria-labelledby="paths-title">
 <div class="wrap">
-${sectionHead("", "Womit wollt ihr anfangen?", "paths-title")}
+${sectionHead("", "Womit möchten Sie anfangen?", "paths-title")}
 <ul class="paths-list">
 <li><a href="/grundschutz-plus-plus/umsetzung/"><b>Ich führe Grundschutz++ ein.</b><span>Der erste Durchlauf in zehn Schritten, mit Rollen, Stolpersteinen und dem, was ein Werkzeug abnehmen kann.</span></a></li>
-<li><a href="/grundschutz-plus-plus/software/"><b>Ich suche ein ISMS-Werkzeug.</b><span>Acht Kriterien aus dem BSI-Standard 300-1 und Fragen, die ihr jedem Anbieter stellen solltet.</span></a></li>
+<li><a href="/grundschutz-plus-plus/software/"><b>Ich suche ein ISMS-Werkzeug.</b><span>Acht Kriterien aus dem BSI-Standard 300-1 und Fragen, die Sie jedem Anbieter stellen sollten.</span></a></li>
 <li><a href="/isms-software/nis2/"><b>Ich muss NIS2 umsetzen.</b><span>Was das BSIG erwartet, welche Meldefristen gelten und wo ein ISMS dabei hilft.</span></a></li>
 <li><a href="/grundschutz-plus-plus/it-grundschutz-migration/"><b>Ich komme vom IT-Grundschutz.</b><span>Was sich übernehmen lässt, was neu entschieden werden muss, und ein Umstieg in sieben Schritten.</span></a></li>
 </ul>
@@ -517,7 +532,7 @@ ${sectionHead("", "Womit wollt ihr anfangen?", "paths-title")}
 ${sectionHead("", "Mit der Freigabe ist ein ISMS nicht fertig.", "gaps-title", "Tabellen, Vorlagen und One-Pager halten einen Stand fest. Wer länger mit ISMS arbeitet, kennt die vier Stellen, an denen dieser Stand verloren geht.")}
 <dl class="gap-list">${GAPS.map((l) => `<div class="gap"><dt>${l.title}</dt><dd><p>${l.text}</p><span class="answer">${l.answer}</span></dd></div>`).join("")}</dl>
 <div class="gaps-shot">
-<div class="shot-lead"><h3>Veraltete Berichte erkennen.</h3><p>Ändert sich nach der Freigabe eine Grundlage, kann ein Bericht unverändert bleiben und dadurch weiterhin aktuell wirken.</p><p>BlueProceedings ISMS markiert das Sicherheitskonzept und die übrigen Berichte dann als veraltet. Je Ursache steht dort, wann sie sich zuletzt geändert hat, wie oft und wer in welcher Rolle. Neu erzeugen lässt sich der Bericht mit einem Klick.</p><p>Im Beispiel trägt der Informationsverbund Kunden- und Marktpartnerportal den Hinweis „Das Sicherheitskonzept (Bericht) ist veraltet“, letzter Stand vom 30.09.2026. Die Risiken hat die Institutionsleitung geändert, das Schutzbedarfsprofil die Informationssicherheitsbeauftragte.</p></div>
+<div class="shot-lead"><h3>Veraltete Berichte erkennen.</h3><p>Ändert sich nach der Freigabe eine Grundlage, kann ein Bericht unverändert bleiben und dadurch weiterhin aktuell wirken.</p><p>BlueProceedings ISMS markiert das Sicherheitskonzept und die übrigen Berichte dann als veraltet. Je Ursache steht dort, wann sie sich zuletzt geändert hat, wie oft und wer in welcher Rolle. Neu erzeugen lässt sich der Bericht mit einem Klick.</p><p>Im Beispiel (fiktive Demodaten) trägt der Informationsverbund den Hinweis „Sicherheitskonzept ist veraltet“, mit der Ursache (geänderte Stammdaten), der ändernden Person und einer Zeitleiste seit dem Berichtsstand.</p></div>
 ${screenshot("staleReport")}
 </div>
 </div>
@@ -577,7 +592,7 @@ ${faq()}
 <section class="band alt" id="neuigkeiten" aria-labelledby="news-title">
 <div class="wrap">
 ${sectionHead("", "Neu auf LinkedIn", "news-title", posts.length ? "Eine Funktion und das Problem dahinter, regelmäßig bis zur ersten Version." : "Die Beitragsreihe startet in diesen Tagen auf der LinkedIn-Seite von BlueProceedings: eine Funktion und das Problem dahinter, regelmäßig bis zur ersten Version.")}
-${postList(posts, 3)}
+${postList(posts, 3, "h3")}
 <div class="news-foot"><a class="btn ghost" href="${SITE.linkedin}" rel="noopener">${ico("i-in")}BlueProceedings auf LinkedIn folgen</a>${posts.length > 3 ? `<a class="btn ghost" href="/neuigkeiten/">Alle Beiträge</a>` : ""}</div>
 </div>
 </section>
@@ -591,7 +606,7 @@ ${postList(posts, 3)}
 <div class="stack">
 <p>BlueProceedings ISMS entsteht seit Anfang 2026 bei BlueProceedings, einem Einzelunternehmen von ${SITE.founder} in Bonn. Die Software baut auf Fachwissen aus der ISMS-Praxis und auf dem Grundschutz++-Katalog auf, den das BSI als offene Daten auf GitHub veröffentlicht.</p>
 <p class="independence">${INDEPENDENCE} Es wird nicht im Auftrag eines Arbeitgebers entwickelt.</p>
-<div class="hero-actions"><a class="btn ghost" href="mailto:${SITE.mail}">${ico("i-mail")}${SITE.mail}</a></div>
+<div class="hero-actions"><a class="btn ghost" href="/ueber/">Fakten zum Projekt</a><a class="btn ghost" href="mailto:${SITE.mail}">${ico("i-mail")}${SITE.mail}</a></div>
 </div>
 </div>
 </section>
@@ -602,7 +617,7 @@ ${supportSection()}
 <div class="wrap">
 <div class="closing-ring" aria-hidden="true">${ico("logo")}</div>
 <h2 id="cta-title">Bereit sein, wenn Grundschutz++ zertifizierbar wird.</h2>
-<p class="lede">Folgt der Entwicklung auf LinkedIn oder sagt uns, was euch im ISMS heute am meisten Arbeit macht. Jede Rückmeldung aus der Praxis wird für die weitere Produktplanung ausgewertet; ob und wann ein Vorschlag umgesetzt wird, hängt von Sicherheit, Methodik, Aufwand und Priorität ab.</p>
+<p class="lede">Folgen Sie der Entwicklung auf LinkedIn oder sagen Sie uns, was Ihnen im ISMS heute am meisten Arbeit macht. Jede Rückmeldung aus der Praxis wird für die weitere Produktplanung ausgewertet; ob und wann ein Vorschlag umgesetzt wird, hängt von Sicherheit, Methodik, Aufwand und Priorität ab.</p>
 <div class="hero-actions"><a class="btn primary" href="/#testinstanz">Testinstanz anfragen</a><a class="btn ghost" href="${SITE.linkedin}" rel="noopener">${ico("i-in")}Auf LinkedIn folgen</a><a class="btn ghost" href="${INTEREST_MAIL}">${ico("i-mail")}Interesse melden</a></div>
 </div>
 </section>` + pageFoot();
@@ -625,7 +640,7 @@ ${smallScreenNote()}
 
 <section class="band alt" aria-labelledby="kinds-title">
 <div class="wrap">
-${sectionHead("", `${["Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht"][COMMUNITY_KINDS.length - 1]} Arten von Beiträgen.`, "kinds-title", "Vorlagen tauscht ihr als Datei aus, die BlueProceedings ISMS importiert; veröffentlichte Pakete sind signiert. Berichtsvorlagen und Erfahrungen werden als Dokument oder in den Diskussionen geteilt.")}
+${sectionHead("", `${["Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht"][COMMUNITY_KINDS.length - 1]} Arten von Beiträgen.`, "kinds-title", "Vorlagen tauschen Sie als Datei aus, die BlueProceedings ISMS importiert; veröffentlichte Pakete sind signiert. Berichtsvorlagen und Erfahrungen werden als Dokument oder in den Diskussionen geteilt.")}
 <div class="tabs" role="tablist" aria-label="Arten von Beiträgen" hidden>${COMMUNITY_KINDS.map((a, i) => `<button type="button" class="tab" role="tab" id="tab-${a.id}" aria-controls="${a.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${ico(a.ico)}${a.name}</button>`).join("")}</div>
 ${COMMUNITY_KINDS.map((a) => `<div class="kind" id="${a.id}">
 <div class="kind-copy">
@@ -642,14 +657,14 @@ ${a.image ? screenshotSwitch(a.image, a.imageLabels, a.imageBar ? { bar: a.image
 
 <section class="band" aria-labelledby="path-title">
 <div class="wrap">
-${sectionHead("Ab der ersten Version", "Vom lokalen Entwurf zur geteilten Vorlage.", "path-title", "BlueProceedings ISMS kommuniziert nicht selbst mit der Community. Einreichungen und Importe erfolgen als bewusste Dateioperationen. Erst wenn ihr eine exportierte Datei selbst an GitHub oder einen anderen Empfänger übermittelt, verlässt sie eure Infrastruktur.")}
+${sectionHead("Ab der ersten Version", "Vom lokalen Entwurf zur geteilten Vorlage.", "path-title", "BlueProceedings ISMS kommuniziert nicht selbst mit der Community. Einreichungen und Importe erfolgen als bewusste Dateioperationen. Erst wenn Sie eine exportierte Datei selbst an GitHub oder einen anderen Empfänger übermitteln, verlässt sie Ihre Infrastruktur.")}
 <ol class="steps">${SUBMISSION_STEPS.map((s, i) => `<li><span class="step-n">${i + 1}</span><b>${s.title}</b><p>${s.text}</p></li>`).join("")}</ol>
 <div class="submission-privacy">
 <h3 id="verantwortung">Verantwortung</h3>
 <p>${LIABILITY}</p>
 </div>
 <div class="submission-privacy">
-<h3 id="datenschutz">Was beim Einreichen mit euren Daten passiert</h3>
+<h3 id="datenschutz">Was beim Einreichen mit Ihren Daten passiert</h3>
 <dl>${SUBMISSION_PRIVACY.map((d) => `<div><dt>${d.title}</dt><dd>${d.text}</dd></div>`).join("")}</dl>
 <p class="muted">Einzelheiten und Rechtsgrundlagen stehen in der <a href="/datenschutz/#community">Datenschutzerklärung</a>.</p>
 </div>
@@ -662,7 +677,7 @@ ${sectionHead("Ab der ersten Version", "Vom lokalen Entwurf zur geteilten Vorlag
 ${sectionHead("", "Veröffentlichte Beiträge", "library-title")}
 ${entries.length
     ? `<ul class="entries">${entries.map((e) => `<li class="entry"><span class="kind-ico">${ico((COMMUNITY_KINDS.find((k) => k.kind === e.kind) ?? COMMUNITY_KINDS[0]).ico)}</span><div><h3><a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a></h3><div class="meta"><span>${esc(e.kindName ?? e.kind)}</span><span>v${esc(e.version)}</span><span>${esc(e.license)}</span></div></div></li>`).join("")}</ul>`
-    : `<div class="empty"><p><b>Noch keine veröffentlichten Beiträge.</b> Einreichungen sind ab der ersten Version im ${SITE.firstRelease} möglich. Wünsche für Vorlagen könnt ihr schon jetzt in den Diskussionen sammeln.</p></div>`}
+    : `<div class="empty"><p><b>Noch keine veröffentlichten Beiträge.</b> Einreichungen sind ab der ersten Version im ${SITE.firstRelease} möglich. Wünsche für Vorlagen können Sie schon jetzt in den Diskussionen sammeln.</p></div>`}
 </div>
 <aside class="side">${discussions(data)}${RULE}</aside>
 </div>
@@ -677,7 +692,7 @@ export function newsPage({ posts }) {
   }) + `
 <section class="hero slim" aria-labelledby="n-title">
 <div class="wrap">
-${sectionHead("Neuigkeiten von BlueProceedings", "Eine Funktion und das Problem dahinter.", "n-title", "Die Beitragsreihe „Grundschutz++ in fünf Schritten“ geht den BSI-Standard 300-1 Prozessschritt für Prozessschritt durch: was der Standard verlangt, wo es in der Praxis hakt und wie BlueProceedings ISMS es umsetzt. Dazu kommen Beiträge zum Stand der Anwendung, etwa zum Lern-Modus und zur Testphase. Alle Beiträge stehen mit dem neuesten zuerst hier, jeder mit eigener, dauerhaft verlinkbarer Seite und dem Link zur Veröffentlichung auf LinkedIn. Die Funktionen dazu stehen geordnet unter <a href=\"/funktionen/\">Alle Funktionen</a>.", "h1")}
+${sectionHead("Eine Funktion und das Problem dahinter", "Neuigkeiten zu BlueProceedings ISMS", "n-title", "Die Beitragsreihe „Grundschutz++ in fünf Schritten“ geht den BSI-Standard 300-1 Prozessschritt für Prozessschritt durch: was der Standard verlangt, wo es in der Praxis hakt und wie BlueProceedings ISMS es umsetzt. Dazu kommen Beiträge zum Stand der Anwendung, etwa zum Lern-Modus und zur Testphase. Alle Beiträge stehen mit dem neuesten zuerst hier, jeder mit eigener, dauerhaft verlinkbarer Seite und dem Link zur Veröffentlichung auf LinkedIn. Die Funktionen dazu stehen geordnet unter <a href=\"/funktionen/\">Alle Funktionen</a>.", "h1")}
 </div>
 </section>
 <section class="band alt" aria-label="Beiträge">
@@ -691,10 +706,10 @@ ${postList(posts)}
 export function newsPostPage(p) {
   const crumbs = [["/", "Startseite"], ["/neuigkeiten/", "Neuigkeiten"], [p.path, p.title]];
   const jsonld = [
-    { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.teaser, datePublished: p.date, dateModified: p.date, inLanguage: "de", mainEntityOfPage: SITE.url + p.path, image: `${SITE.url}/images/share.png`, author: { "@type": "Person", name: SITE.founder, url: `${SITE.url}/#ueber` }, publisher: { "@type": "Organization", name: SITE.company, url: SITE.url, logo: `${SITE.url}/favicon.svg` } },
+    { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.teaser, datePublished: p.date, dateModified: p.date, inLanguage: "de", mainEntityOfPage: SITE.url + p.path, image: `${SITE.url}${ogBild(p.path).src}`, author: personRef(), publisher: orgRef(), isPartOf: { "@id": WEB_ID } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([href, name], n) => ({ "@type": "ListItem", position: n + 1, name, item: SITE.url + href })) },
   ];
-  return pageHead({ title: `${p.title} | BlueProceedings`, description: p.teaser, path: p.path, jsonld, ogType: "article" }) + `
+  return pageHead({ title: seitenTitel(p.title), description: p.teaser, path: p.path, jsonld, ogType: "article" }) + `
 <section class="band news-detail" aria-label="Beitrag">
 <div class="wrap">
 <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol>${crumbs.map(([href, name], n) => n === crumbs.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`).join("")}</ol></nav>
@@ -705,6 +720,10 @@ ${postStory(p, "h1")}
 }
 
 const fachUrl = (path) => SITE.url + path;
+const beitraegeZeile = (path, posts = []) => {
+  const liste = posts.filter((p) => p.thema === path);
+  return liste.length ? `<p class="muted">Beiträge zum Thema: ${liste.map((p) => `<a href="${esc(p.path)}">${esc(p.title)}</a>`).join(", ")}</p>` : "";
+};
 const themaTitel = (href) => FACHSEITEN[href]?.crumb ?? (href.startsWith("/community/") ? "Community" : href);
 
 function themenChips(path, gruppe = "grundschutz") {
@@ -748,6 +767,7 @@ function fachSection(s, i) {
   if (s.type === "diagram") body = diagramFigure({ ...s, svgId: `${id}-dia` });
   else if (s.type === "text") body = `<div class="prose-block">${s.paragraphs.map((p) => `<p>${p}</p>`).join("")}</div>`;
   else if (s.type === "gaps") body = gapItems(s.items);
+  else if (s.type === "glossar") body = `<dl class="gap-list">${s.items.map((t) => `<div class="gap" id="begriff-${t.id}"><dt>${t.term}</dt><dd><p>${t.text}</p><span class="answer">${t.ref}${t.more ? ` · <a href="${t.more[0]}">${t.more[1]}</a>` : ""}</span></dd></div>`).join("")}</dl>`;
   else if (s.type === "pairs") body = `<dl class="roles pairs">${s.items.map((p) => `<div><dt>${p.title}<span>${p.ref}</span></dt><dd><div><span class="pair-label">Veröffentlicht</span><p>${p.bsi}</p></div><div class="pair-app"><span class="pair-label">Auslegung in BlueProceedings ISMS</span><p>${p.app}</p></div></dd></div>`).join("")}</dl>`;
   else if (s.type === "chain") body = `<ol class="chain">${s.items.map((k) => `<li><b>${k.title}</b><span>${k.text}</span></li>`).join("")}</ol>${s.loop ? `<p class="chain-loop">${ico("i-loop")}<span>${s.loop}</span></p>` : ""}`;
   else if (s.type === "steps") body = `<ol class="steps">${s.items.map((t, n) => `<li><span class="step-n">${n + 1}</span><b>${t.title}</b><p>${t.text}</p></li>`).join("")}</ol>`;
@@ -766,14 +786,15 @@ ${screenshotSwitch(s.image, s.imageLabels, { caption: "Auslegung in der Pre-Alph
   return `<section class="band${i % 2 ? " alt" : ""}"${s.anchor ? ` id="${s.anchor}"` : ""} aria-labelledby="${id}"><div class="wrap">${head}${body}</div></section>`;
 }
 
-export function inDerAppPage() {
+export function inDerAppPage(posts = []) {
   const path = "/funktionen/in-der-app/";
-  return pageHead({ title: "Funktionen in der App mit Beispielen | BlueProceedings", description: "Acht Funktionen von BlueProceedings ISMS im Bild, von der Ausbreitungsprüfung bis zur Wirksamkeitsprüfung, mit Beispielen und fiktiven Demo-Daten.", path, jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Funktionen in der App", description: "Acht Funktionen von BlueProceedings ISMS mit Beispielen und fiktiven Demo-Daten aus der Pre-Alpha.", inLanguage: "de", url: SITE.url + path, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["/", "Startseite"], ["/funktionen/", "Funktionen"], [path, "In der App"]].map(([href, name], n) => ({ "@type": "ListItem", position: n + 1, name, item: SITE.url + href })) }] }) + `
+  return pageHead({ title: "Funktionen in der App mit Beispielen | BlueProceedings", description: "Acht Funktionen von BlueProceedings ISMS im Bild, von der Ausbreitungsprüfung bis zur Wirksamkeitsprüfung, mit Beispielen und fiktiven Demo-Daten.", path, jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Funktionen in der App", description: "Acht Funktionen von BlueProceedings ISMS mit Beispielen und fiktiven Demo-Daten aus der Pre-Alpha.", inLanguage: "de", url: SITE.url + path, isPartOf: { "@id": WEB_ID }, dateModified: IN_DER_APP_STAND, image: `${SITE.url}/images/share.png`, author: personRef(), publisher: orgRef() }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["/", "Startseite"], ["/funktionen/", "Funktionen"], [path, "In der App"]].map(([href, name], n) => ({ "@type": "ListItem", position: n + 1, name, item: SITE.url + href })) }] }) + `
 <section class="hero slim" aria-labelledby="ida-title">
 <div class="wrap">
 <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Startseite</a></li><li><a href="/funktionen/">Funktionen</a></li><li aria-current="page">In der App</li></ol></nav>
 ${sectionHead("Produktstand · Pre-Alpha", "Funktionen in der App.", "ida-title", "Acht Funktionen, so wie sie heute in BlueProceedings ISMS laufen: je mit dem Problem, das sie löst, einem Beispiel und Bildern mit fiktiven Demo-Daten. Wo sie im Ablauf des BSI-Standards 300-1 stehen, zeigt die <a href=\"/funktionen/\">Funktionsübersicht nach Prozessschritten</a>.", "h1")}
 <ul class="kind-chips feature-links">${FEATURES.map((f) => `<li><a href="#f-${f.id}">${f.title.replace(/\.$/, "")}</a></li>`).join("")}</ul>
+${beitraegeZeile(path, posts)}
 ${smallScreenNote()}
 </div>
 </section>
@@ -785,13 +806,13 @@ ${featureArticles()}
 <div class="wrap">
 <div class="closing-ring" aria-hidden="true">${ico("logo")}</div>
 <h2 id="cta-title">Selbst ausprobieren.</h2>
-<p class="lede">Seit dem 11.11.2026 läuft die Testphase, jede Testperson erhält eine eigene Testinstanz mit Übungsdaten. Schreibt uns eure Rolle und die Art eurer Organisation.</p>
+<p class="lede">Seit dem 11.11.2026 läuft die Testphase, jede Testperson erhält eine eigene Testinstanz mit Übungsdaten. Schreiben Sie uns Ihre Rolle und die Art Ihrer Organisation.</p>
 <div class="hero-actions"><a class="btn primary" href="${TEST_PHASE.mail}">${ico("i-mail")}Für die Testphase bewerben</a><a class="btn ghost" href="${SITE.linkedin}" rel="noopener">${ico("i-in")}Auf LinkedIn folgen</a></div>
 </div>
 </section>` + pageFoot();
 }
 
-export function fachseite(path) {
+export function fachseite(path, posts = []) {
   const s = FACHSEITEN[path];
   if (!s) throw new Error(`Unbekannte Fachseite: ${path}`);
   const hub = path === "/grundschutz-plus-plus/";
@@ -801,12 +822,14 @@ export function fachseite(path) {
   const mail = `mailto:${SITE.mail}?subject=${encodeURIComponent(`Interesse an BlueProceedings ISMS (Seite ${s.mailTopic})`)}&body=${encodeURIComponent("Hallo,\n\nwir interessieren uns für BlueProceedings ISMS.\n\nInstitution / Branche:\nWo wir mit Grundschutz++ gerade stehen:\nWas uns heute am meisten Arbeit macht:\n\n")}`;
   const faqItems = s.sections.filter((section) => section.type === "faq").flatMap((section) => section.items);
   const jsonld = [
-    { "@context": "https://schema.org", "@type": productPage ? "WebPage" : "Article", headline: s.h1.replace(/\.$/, ""), description: s.description, ...(s.modified ? { dateModified: s.modified } : {}), inLanguage: "de", mainEntityOfPage: fachUrl(path), image: `${SITE.url}/images/share.png`, author: { "@type": "Person", name: SITE.founder, url: `${SITE.url}/#ueber` }, publisher: { "@type": "Organization", name: SITE.company, url: SITE.url, logo: `${SITE.url}/favicon.svg` } },
+    { "@context": "https://schema.org", "@type": productPage ? "WebPage" : "Article", ...(productPage ? { name: s.h1.replace(/\.$/, "") } : { headline: s.h1.replace(/\.$/, "") }), description: s.description, ...(s.published ? { datePublished: s.published } : {}), dateModified: s.modified ?? s.asOf, inLanguage: "de", mainEntityOfPage: fachUrl(path), image: `${SITE.url}${ogBild(path).src}`, author: personRef(), publisher: orgRef(), isPartOf: { "@id": WEB_ID } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([href, name], n) => ({ "@type": "ListItem", position: n + 1, name, item: fachUrl(href) })) },
     ...(faqItems.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a.replace(/<[^>]+>/g, "") } })) }] : []),
   ];
+  const glossar = s.sections.find((section) => section.type === "glossar");
+  if (glossar) jsonld.push({ "@context": "https://schema.org", "@type": "DefinedTermSet", name: s.h1.replace(/\.$/, ""), url: fachUrl(path), inLanguage: "de", hasDefinedTerm: glossar.items.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.text.replace(/<[^>]+>/g, ""), url: `${fachUrl(path)}#begriff-${t.id}` })) });
   const reading = s.reading ?? [["Veröffentlicht", `was das BSI im ${STANDARD_300_1} und in den ergänzenden Quellen herausgegeben hat`], ["Auslegung", "wie BlueProceedings ISMS das in der Pre-Alpha umsetzt"]];
-  return pageHead({ title: `${s.title} | BlueProceedings`, description: s.description, path, jsonld, ogType: productPage ? "website" : "article" }) + `
+  return pageHead({ title: seitenTitel(s.title), description: s.description, path, jsonld, ogType: productPage ? "website" : "article" }) + `
 <section class="hero slim" aria-labelledby="f-title">
 <div class="wrap">
 <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol>${crumbs.map(([href, name], n) => n === crumbs.length - 1 ? `<li aria-current="page">${name}</li>` : `<li><a href="${href}">${name}</a></li>`).join("")}</ol></nav>
@@ -823,12 +846,13 @@ ${s.sections.map(fachSection).join("\n")}
 <div class="wrap download">
 <div>
 ${sectionHead("", "Weiterlesen", "next-title")}
+${beitraegeZeile(path, posts)}
 <div class="repos">${s.next.map((href) => { const t = FACHSEITEN[href]; const kurz = t ? t.description.split(". ")[0].replace(/\.+$/, "") + "." : "Wiederverwendbare Auswahlen von Anforderungen teilen und importieren."; return `<a class="repo" href="${href}">${ico(t ? "i-file" : "i-layers")}<span><b class="repo-title">${t ? t.h1.replace(/\.$/, "") : "Blaupausen in der Community"}</b><span>${kurz}</span></span></a>`; }).join("")}</div>
 </div>
 <div class="sources">
 <h2 class="h3">Quellen</h2>
 <ul>${s.sources.map(([href, label, text]) => `<li><a href="${esc(href)}" rel="noopener">${label}</a><span>${text}</span></li>`).join("")}</ul>
-<p class="independence">Geschrieben von ${SITE.founder}, BlueProceedings, zuletzt am ${formatDate(s.asOf)} mit den Quellen abgeglichen. ${productPage ? "Die Funktionsbeschreibung gibt den Stand der Pre-Alpha wieder; methodische Aussagen sind als solche benannt und belegt." : "Was zur Methodik gesagt ist, folgt den Veröffentlichungen des BSI; was zu BlueProceedings ISMS gesagt ist, beschreibt die Pre-Alpha."}</p>
+<p class="independence">Geschrieben von <a href="/ueber/">${SITE.founder}</a>, BlueProceedings, zuletzt am ${formatDate(s.asOf)} mit den Quellen abgeglichen. ${productPage ? "Die Funktionsbeschreibung gibt den Stand der Pre-Alpha wieder; methodische Aussagen sind als solche benannt und belegt." : "Was zur Methodik gesagt ist, folgt den Veröffentlichungen des BSI; was zu BlueProceedings ISMS gesagt ist, beschreibt die Pre-Alpha."}</p>
 </div>
 </div>
 </section>
@@ -843,9 +867,70 @@ ${sectionHead("", "Weiterlesen", "next-title")}
 </section>` + pageFoot();
 }
 
+export function ueberPage() {
+  const path = "/ueber/";
+  const crumbs = [["/", "Startseite"], [path, "Über"]];
+  const jsonld = [
+    { "@context": "https://schema.org", "@type": "AboutPage", name: "Über BlueProceedings ISMS", description: UEBER_BESCHREIBUNG, url: fachUrl(path), inLanguage: "de", dateModified: UEBER_STAND, isPartOf: { "@id": WEB_ID }, about: { "@id": `${SITE.url}/#software` }, mainEntity: { "@id": PERSON_ID } },
+    { "@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID, name: SITE.founder, url: fachUrl(path), worksFor: { "@id": ORG_ID }, description: `Entwickler von ${SITE.name}` },
+    { "@context": "https://schema.org", "@type": "Organization", "@id": ORG_ID, name: SITE.company, url: SITE.url, email: SITE.mail, logo: LOGO_URL, sameAs: [SITE.linkedin, github()], address: { "@type": "PostalAddress", addressLocality: "Bonn", addressCountry: "DE" }, founder: { "@id": PERSON_ID } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([href, name], n) => ({ "@type": "ListItem", position: n + 1, name, item: fachUrl(href) })) },
+  ];
+  const fakten = [
+    ["Produkt", `${SITE.name}: ISMS-Software für Grundschutz++ nach dem BSI-Standard 300-1`],
+    ["Hersteller", `${SITE.company}, Einzelunternehmen von ${SITE.founder}, Bonn. Die vollständige Anbieterkennzeichnung steht im <a href="/impressum/">Impressum</a>.`],
+    ["Entwicklung", "Seit Anfang 2026, unabhängig. Das Projekt entsteht nicht im Auftrag eines Arbeitgebers und ist keine Veröffentlichung des BSI."],
+    ["Stand", `Pre-Alpha. Die erste Version ist für ${SITE.firstRelease} geplant. ${TEST_PHASE.stand}`],
+    ["Betrieb", "Als Docker-Container auf der Infrastruktur des Betreibers (On-Premises). Eine Hersteller-Cloud ist nicht erforderlich."],
+    ["Daten", "Die Anwendung übermittelt im Standardbetrieb keine Produktdaten an BlueProceedings. Die Datenbank ist verschlüsselt; Export ist möglich, etwa im offenen Format OSCAL."],
+    ["Lizenz", "Unentgeltliche, zeitlich begrenzte Alpha-Lizenz. Enddatum und Bedingungen stehen vor dem Download; für eine spätere Produktversion sind noch keine Preise oder Nutzungsbedingungen zugesagt."],
+    ["Zielgruppe", B2B_HINWEIS],
+    ["Methodik", "Grundschutz++-Katalog des BSI im OSCAL-Format; weitere Kataloge im OSCAL-Format lassen sich importieren."],
+    ["Abgrenzung", "BlueProceedings ISMS unterstützt die Vorbereitung. Es macht keine Aussage über Zertifizierung oder Konformität."],
+    ["Kontakt", `<a href="mailto:${SITE.mail}">${SITE.mail}</a>`],
+    ["Profile", `<a href="${SITE.linkedin}" rel="noopener">LinkedIn</a> · <a href="${github()}" rel="noopener">GitHub</a>`],
+  ];
+  return pageHead({ title: "Über BlueProceedings ISMS: Hersteller, Stand, Fakten", description: UEBER_BESCHREIBUNG, path, jsonld }) + `
+<section class="hero slim" aria-labelledby="u-title">
+<div class="wrap">
+<nav class="crumbs" aria-label="Brotkrümelnavigation"><ol>${crumbs.map(([href, name], n) => n === crumbs.length - 1 ? `<li aria-current="page">${name}</li>` : `<li><a href="${href}">${name}</a></li>`).join("")}</ol></nav>
+${sectionHead(`Stand ${formatDate(UEBER_STAND)}`, "Über BlueProceedings ISMS.", "u-title", "BlueProceedings ISMS ist ein ISMS-Werkzeug für die BSI-Methodik Grundschutz++ (BSI-Standard 300-1). Diese Seite fasst zusammen, wer es entwickelt, wo das Projekt steht und welche Fakten gelten. Die Angaben entsprechen den übrigen Seiten dieser Website; Termine und Ausbaustand stehen dort mit Datum.", "h1")}
+</div>
+</section>
+<section class="band" aria-labelledby="u-fakten">
+<div class="wrap">
+${sectionHead("", "Steckbrief", "u-fakten")}
+<dl class="facts">${fakten.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+</div>
+</section>
+<section class="band alt" aria-labelledby="u-autor">
+<div class="wrap about">
+<div class="stack"><h2 id="u-autor">Wer dahinter steht</h2></div>
+<div class="stack">
+<p>BlueProceedings ISMS entsteht bei BlueProceedings, einem Einzelunternehmen von ${SITE.founder} in Bonn. Die Software baut auf Fachwissen aus der ISMS-Praxis und auf dem Grundschutz++-Katalog auf, den das BSI als offene Daten auf GitHub veröffentlicht.</p>
+<p class="independence">${INDEPENDENCE} Es wird nicht im Auftrag eines Arbeitgebers entwickelt.</p>
+</div>
+</div>
+</section>
+<section class="band" aria-labelledby="u-inhalte">
+<div class="wrap about">
+<div class="stack"><h2 id="u-inhalte">So entstehen die Inhalte</h2></div>
+<div class="stack">
+<ul class="ticks">
+<li>Die Fachseiten trennen, was das BSI veröffentlicht hat, von der Auslegung in BlueProceedings ISMS. Kapitel und Quellen sind genannt.</li>
+<li>Jede Fachseite nennt Autor und das Datum der letzten Prüfung gegen die Quellen. Termine stammen aus dem <a href="/grundschutz-plus-plus/zeitplan/">Meilensteinplan des BSI</a>.</li>
+<li>Bilder aus der Anwendung zeigen fiktive Demo-Daten aus der Pre-Alpha.</li>
+<li>Fehler und Hinweise können Sie an <a href="mailto:${SITE.mail}">${SITE.mail}</a> schicken.</li>
+</ul>
+<ul class="text-links"><li><a href="/grundschutz-plus-plus/">Grundschutz++ im Überblick</a></li><li><a href="/grundschutz-plus-plus/glossar/">Glossar</a></li><li><a href="/funktionen/">Funktionen</a></li></ul>
+</div>
+</div>
+</section>` + pageFoot();
+}
+
 export function legalPage(path) {
   const s = LEGAL_PAGES[path];
-  return pageHead({ title: `${s.title} | BlueProceedings`, description: s.description, path }) + `
+  return pageHead({ title: seitenTitel(s.title), description: s.description, path }) + `
 <section class="band legal" aria-labelledby="l-title">
 <div class="wrap narrow">
 <span class="eyebrow">Rechtliches</span>
@@ -856,7 +941,7 @@ export function legalPage(path) {
 }
 
 export function errorPage() {
-  return pageHead({ title: "Seite nicht gefunden | BlueProceedings ISMS", description: "Diese Seite wurde nicht gefunden. Über die Startseite, die Funktionsübersicht oder die Community findet ihr Informationen zu BlueProceedings ISMS.", path: "/404.html", robots: "noindex" }) + `
+  return pageHead({ title: "Seite nicht gefunden | BlueProceedings ISMS", description: "Diese Seite wurde nicht gefunden. Über die Startseite, die Funktionsübersicht oder die Community finden Sie Informationen zu BlueProceedings ISMS.", path: "/404.html", robots: "noindex" }) + `
 <section class="band legal" aria-labelledby="e-title">
 <div class="wrap narrow">
 <span class="eyebrow">404</span>

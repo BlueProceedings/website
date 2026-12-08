@@ -13,6 +13,7 @@ const ADDRESS = addressLines.length ? addressLines.map(escape).join("<br>") : "[
 
 export const LEGAL_PAGES = {
   "/impressum/": {
+    modified: "2026-11-01",
     title: "Impressum",
     description: "Impressum von blueproceedings.de: Anbieterkennzeichnung von BlueProceedings, Einzelunternehmen in Bonn, nach § 5 DDG und § 18 Abs. 2 MStV.",
     html: `
@@ -28,6 +29,7 @@ export const LEGAL_PAGES = {
 <p>Grundschutz++ ist eine Methodik des Bundesamts für Sicherheit in der Informationstechnik (BSI). BlueProceedings ISMS ist ein unabhängiges Produkt von BlueProceedings und kein Angebot des BSI.</p>`,
   },
   "/datenschutz/": {
+    modified: "2026-11-02",
     title: "Datenschutz",
     description: "Datenschutzerklärung für blueproceedings.de: Verantwortlicher, Hosting über Cloudflare Pages, technische Zugriffsdaten und Ihre Rechte.",
     html: `
@@ -71,6 +73,7 @@ export const LEGAL_PAGES = {
 <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Zuständig am Sitz von BlueProceedings ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de/">ldi.nrw.de</a>.</p>`,
   },
   "/barrierefreiheit/": {
+    modified: "2026-11-01",
     title: "Barrierefreiheit",
     description: "Erklärung zur Barrierefreiheit von blueproceedings.de: Selbstbewertung nach WCAG 2.2 Stufe AA, bekannte Einschränkungen und Kontakt für Hinweise.",
     html: `
@@ -98,6 +101,7 @@ export const LEGAL_PAGES = {
 <p>Wenn Sie auf eine Barriere stoßen, schreiben Sie bitte mit Angabe der Seite, Ihres Browsers und gegebenenfalls Ihrer assistiven Technologie an ${mail("Barriere auf blueproceedings.de", SITE.mailWebmaster)}. Wir prüfen die Meldung und antworten so bald wie möglich.</p>`,
   },
   "/lizenzen/": {
+    modified: "2026-11-24",
     title: "Herkunft und Lizenzen",
     description: "Lizenzen auf blueproceedings.de: Herkunft der Inhalte und Lizenzen für den Grundschutz++-Katalog, Community-Beiträge, Schriften und Bildschirmfotos.",
     html: `
@@ -108,7 +112,7 @@ export const LEGAL_PAGES = {
 <h2>Community-Beiträge</h2>
 <p>Beiträge im Repository <a href="https://github.com/${SITE.githubOrg}/${SITE.repoCommunity}">${SITE.githubOrg}/${SITE.repoCommunity}</a> stehen unter CC BY-SA 4.0, sofern beim Beitrag nichts anderes angegeben ist. Urheber sind die jeweils genannten Beitragenden.</p>
 <h2>Bildschirmfotos</h2>
-<p>Die Bildschirmfotos stammen aus der Pre-Alpha von BlueProceedings ISMS und zeigen ausschließlich fiktive Demo-Daten (Stadtwerke Nordstern). Ähnlichkeiten mit realen Organisationen sind nicht beabsichtigt. Der Funktionsumfang kann sich bis zur ersten Version ändern.</p>
+<p>Die Bildschirmfotos stammen aus der Pre-Alpha von BlueProceedings ISMS und zeigen ausschließlich fiktive Demo-Daten (Nordpol Weihnachtswerke). Ähnlichkeiten mit realen Organisationen sind nicht beabsichtigt. Der Funktionsumfang kann sich bis zur ersten Version ändern.</p>
 <h2>Website</h2>
 <ul>
 <li>Schriften: Figtree (Erik Kennedy) und IBM Plex Sans und Mono (IBM), jeweils unter der SIL Open Font License 1.1, lokal ausgeliefert</li>
